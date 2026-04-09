@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Finanzas para Emprendedores · FC Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1B2A4A;
+  --navy2: #243660;
+  --navy3: #0F1E35;
+  --gold: #C5A55A;
+  --gold2: #E8D5A3;
+  --gold3: #F7EDD3;
+  --cream: #FAF8F3;
+  --ink: #1B2A4A;
+  --ink2: #4A5878;
+  --ink3: #8A95A8;
+  --border: rgba(27,42,74,0.10);
+  --border2: rgba(197,165,90,0.25);
+  --b1: #1D9E75;   --b1bg: #E1F5EE;  --b1dark: #085041;
+  --b2c: #D85A30;  --b2bg: #FAECE7;  --b2dark: #712B13;
+  --b3: #185FA5;   --b3bg: #E6F1FB;  --b3dark: #042C53;
+  --b4: #7F77DD;   --b4bg: #EEEDFE;  --b4dark: #26215C;
+  --glos: #BA7517; --glosbg: #FFF3DC; --glosdark: #412402;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy3);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  position: relative;
+  padding: 3rem 3rem 0;
+  overflow: hidden;
+}
+
+.header-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hbc1 { top: -120px; right: -100px; width: 500px; height: 500px; border: 60px solid rgba(197,165,90,0.06); }
+.hbc2 { top: -40px; right: 200px; width: 220px; height: 220px; border: 28px solid rgba(197,165,90,0.04); }
+.hbc3 { bottom: -80px; left: -80px; width: 300px; height: 300px; border: 40px solid rgba(197,165,90,0.03); }
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  position: relative; z-index: 1;
+}
+
+.brand {
+  display: flex; align-items: center; gap: 14px;
+}
+.brand-logo {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800;
+  color: var(--navy);
+}
+.brand-text { }
+.brand-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #fff; }
+.brand-sub { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; }
+
+.event-badge {
+  text-align: right;
+}
+.event-name {
+  font-size: 12px; font-weight: 500; color: var(--gold);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.event-org { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+/* Hero text */
+.hero-text {
+  position: relative; z-index: 1;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(197,165,90,0.15);
+}
+
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold);
+  background: rgba(197,165,90,0.12);
+  padding: 4px 12px; border-radius: 99px;
+  margin-bottom: 1.25rem;
+}
+.kicker-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 5.5vw, 56px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.0;
+  margin-bottom: 0.75rem;
+}
+.hero-title em { color: var(--gold); font-style: normal; }
+
+.hero-desc {
+  font-size: 15px; color: rgba(255,255,255,0.55);
+  max-width: 560px; line-height: 1.7; margin-bottom: 2rem;
+}
+
+.instructor-row {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.instructor-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #8A6A20);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800;
+  color: var(--navy); flex-shrink: 0;
+  border: 2px solid rgba(197,165,90,0.4);
+}
+.instructor-info { }
+.instructor-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #fff; }
+.instructor-role { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+.meta-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.meta-chip {
+  font-size: 11px; padding: 4px 12px; border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.5);
+}
+
+/* ── PROGRESS BAR ── */
+.progress-strip {
+  padding: 1.25rem 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto;
+}
+.prog-item {
+  display: flex; align-items: center; gap: 0;
+  flex-shrink: 0;
+}
+.prog-step {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 99px;
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.35);
+  transition: all 0.2s; cursor: default;
+}
+.prog-step.done { color: rgba(255,255,255,0.8); }
+.prog-step .ps-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.35);
+  flex-shrink: 0;
+}
+.prog-step.done .ps-num { color: #fff; }
+.prog-arrow { color: rgba(255,255,255,0.15); font-size: 14px; padding: 0 4px; }
+
+/* ── MAIN GRID ── */
+.main { padding: 2.5rem 3rem; }
+
+.grid-title {
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  color: rgba(255,255,255,0.3); letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.blocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 2.5rem;
+}
+
+/* ── BLOCK CARD ── */
+.block-card {
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.04);
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+  position: relative;
+}
+.block-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  border-color: rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.07);
+}
+.block-card:active { transform: translateY(-1px); }
+
+.bc-top {
+  padding: 1.5rem 1.5rem 1rem;
+  position: relative;
+}
+
+.bc-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  border-radius: 16px 16px 0 0;
+}
+
+.bc-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.bc-bloque {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
+}
+
+.bc-time {
+  font-size: 11px; color: rgba(255,255,255,0.3);
+  display: flex; align-items: center; gap: 4px;
+}
+
+.bc-icon {
+  font-size: 36px; margin-bottom: 10px; display: block;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+}
+
+.bc-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 800;
+  color: #fff; line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.bc-subtitle {
+  font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.bc-tags {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem;
+}
+.bc-tag {
+  font-size: 10px; padding: 3px 8px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.45);
+}
+
+.bc-footer {
+  padding: 0.9rem 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.bc-footer-label { font-size: 12px; color: rgba(255,255,255,0.4); }
+.bc-arrow {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: rgba(255,255,255,0.6);
+  transition: background 0.15s, color 0.15s;
+}
+.block-card:hover .bc-arrow { background: var(--gold); color: var(--navy); }
+
+/* Specific accent colors */
+.acc-b1 { background: var(--b1); }
+.acc-b2 { background: var(--b2c); }
+.acc-b3 { background: var(--b3); }
+.acc-b4 { background: var(--b4); }
+.acc-glos { background: var(--glos); }
+
+.tag-b1 { background: rgba(29,158,117,0.15); color: #9FE1CB; border-color: rgba(29,158,117,0.2) !important; }
+.tag-b2 { background: rgba(216,90,48,0.15); color: #F0997B; border-color: rgba(216,90,48,0.2) !important; }
+.tag-b3 { background: rgba(24,95,165,0.15); color: #85B7EB; border-color: rgba(24,95,165,0.2) !important; }
+.tag-b4 { background: rgba(127,119,221,0.15); color: #CEC BF6; border-color: rgba(127,119,221,0.2) !important; }
+.tag-glos { background: rgba(186,117,23,0.15); color: #FAC775; border-color: rgba(186,117,23,0.2) !important; }
+
+.bloque-b1 { background: rgba(29,158,117,0.2); color: #9FE1CB; }
+.bloque-b2 { background: rgba(216,90,48,0.2); color: #F0997B; }
+.bloque-b3 { background: rgba(24,95,165,0.2); color: #85B7EB; }
+.bloque-b4 { background: rgba(127,119,221,0.2); color: #CECBF6; }
+.bloque-glos { background: rgba(186,117,23,0.2); color: #FAC775; }
+
+/* ── GLOSSARY CARD — spans full width ── */
+.glos-card {
+  grid-column: 1 / -1;
+}
+.glos-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+.glos-terms-preview {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0.75rem;
+}
+.glos-term-chip {
+  font-size: 11px; padding: 3px 10px; border-radius: 99px;
+  background: rgba(186,117,23,0.15); color: #FAC775;
+  border: 1px solid rgba(186,117,23,0.2);
+  font-family: 'DM Sans', sans-serif; font-weight: 500;
+}
+.glos-big-num {
+  font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800;
+  color: rgba(186,117,23,0.2); line-height: 1; text-align: right;
+}
+
+/* ── SUMMARY STRIP ── */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 2.5rem;
+}
+.sum-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px; padding: 1rem 1.25rem;
+}
+.sum-num {
+  font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800;
+  color: var(--gold); line-height: 1; margin-bottom: 3px;
+}
+.sum-label { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+/* ── KEY CONCEPTS ── */
+.concepts-row {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2.5rem;
+}
+.concept-pill {
+  font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.04);
+  display: flex; align-items: center; gap: 6px;
+}
+.cp-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* ── FOOTER ── */
+.footer {
+  padding: 1.5rem 3rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-left { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.6; }
+.footer-left strong { color: var(--gold); font-weight: 500; }
+.footer-right { display: flex; gap: 8px; }
+.footer-badge {
+  font-size: 11px; padding: 4px 12px; border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.35);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes shimmer {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.header { animation: fadeUp 0.4s ease both; }
+.progress-strip { animation: fadeUp 0.4s 0.05s ease both; }
+.main { animation: fadeUp 0.4s 0.1s ease both; }
+
+.block-card { animation: fadeUp 0.4s ease both; }
+.block-card:nth-child(1) { animation-delay: 0.10s; }
+.block-card:nth-child(2) { animation-delay: 0.15s; }
+.block-card:nth-child(3) { animation-delay: 0.20s; }
+.block-card:nth-child(4) { animation-delay: 0.25s; }
+.block-card:nth-child(5) { animation-delay: 0.30s; }
+
+/* Live time indicator */
+.live-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #1D9E75; animation: shimmer 2s ease-in-out infinite;
+  vertical-align: middle; margin-right: 4px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .header, .progress-strip, .main, .footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .hero-title { font-size: 28px; }
+  .glos-inner { grid-template-columns: 1fr; }
+  .glos-big-num { display: none; }
+  .meta-chips { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-bg-circle hbc1"></div>
+  <div class="header-bg-circle hbc2"></div>
+  <div class="header-bg-circle hbc3"></div>
+
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">FC</div>
+      <div class="brand-text">
+        <div class="brand-name">FC Advisory</div>
+        <div class="brand-sub">Strategic & Financial Consulting</div>
+      </div>
+    </div>
+    <div class="event-badge">
+      <div class="event-name">Innova Santa Cruz</div>
+      <div class="event-org">Innova Up · CAINCO · Bolivia</div>
+    </div>
+  </div>
+
+  <div class="hero-text">
+    <div class="hero-kicker"><span class="kicker-dot"></span>Masterclass · 60 minutos</div>
+    <h1 class="hero-title">Finanzas desde <em>cero</em><br>para emprendedores<br>de impacto</h1>
+    <p class="hero-desc">Una clase diseñada para emprendedores entre 18 y 25 años que quieren entender el lenguaje financiero que mueve su startup — sin tecnicismos innecesarios, con herramientas reales.</p>
+
+    <div class="instructor-row">
+      <div class="instructor-avatar">FC</div>
+      <div class="instructor-info">
+        <div class="instructor-name">Freddy Chumacero</div>
+        <div class="instructor-role">Director · FC Advisory · Santa Cruz de la Sierra, Bolivia</div>
+      </div>
+      <div class="meta-chips">
+        <span class="meta-chip">⏱ 60 min</span>
+        <span class="meta-chip">📊 4 bloques</span>
+        <span class="meta-chip">🚲 La bicicleta</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROGRESS STRIP ── -->
+<div class="progress-strip">
+  <div class="prog-item">
+    <div class="prog-step done">
+      <div class="ps-num" style="background:rgba(29,158,117,0.3); color:#9FE1CB;">1</div>
+      Revenue
+    </div>
+  </div>
+  <span class="prog-arrow">›</span>
+  <div class="prog-item">
+    <div class="prog-step done">
+      <div class="ps-num" style="background:rgba(216,90,48,0.3); color:#F0997B;">2</div>
+      Costos vs Gastos
+    </div>
+  </div>
+  <span class="prog-arrow">›</span>
+  <div class="prog-item">
+    <div class="prog-step done">
+      <div class="ps-num" style="background:rgba(24,95,165,0.3); color:#85B7EB;">3</div>
+      Unit Economics
+    </div>
+  </div>
+  <span class="prog-arrow">›</span>
+  <div class="prog-item">
+    <div class="prog-step done">
+      <div class="ps-num" style="background:rgba(127,119,221,0.3); color:#CECBF6;">4</div>
+      EBITDA
+    </div>
+  </div>
+  <span class="prog-arrow">›</span>
+  <div class="prog-item">
+    <div class="prog-step done">
+      <div class="ps-num" style="background:rgba(186,117,23,0.3); color:#FAC775;">★</div>
+      Startup Jargon
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- Summary numbers -->
+  <div class="summary-strip">
+    <div class="sum-card">
+      <div class="sum-num">4</div>
+      <div class="sum-label">Bloques de contenido</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">60'</div>
+      <div class="sum-label">Duración total</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">36</div>
+      <div class="sum-label">Términos startup</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">2</div>
+      <div class="sum-label">Ruedas de la bicicleta</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">🚲</div>
+      <div class="sum-label">La analogía central</div>
+    </div>
+  </div>
+
+  <!-- Key concepts -->
+  <p class="grid-title">Conceptos clave de la masterclass</p>
+  <div class="concepts-row">
+    <span class="concept-pill"><span class="cp-dot" style="background:#1D9E75"></span>Revenue</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:#D85A30"></span>COGS</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:#D85A30"></span>OPEX</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:#185FA5"></span>CAC</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:#185FA5"></span>LTV</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:#7F77DD"></span>EBITDA</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:#BA7517"></span>Gross Margin</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:#BA7517"></span>Breakeven</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:var(--gold)"></span>Runway</span>
+    <span class="concept-pill"><span class="cp-dot" style="background:var(--gold)"></span>Unit Economics</span>
+  </div>
+
+  <!-- Block cards -->
+  <p class="grid-title">Materiales de la masterclass</p>
+  <div class="blocks-grid">
+
+    <!-- BLOQUE 1 -->
+    <a class="block-card" href="bloque1_revenue.html">
+      <div class="bc-accent acc-b1"></div>
+      <div class="bc-top">
+        <div class="bc-header">
+          <span class="bc-bloque bloque-b1">Bloque 1</span>
+          <span class="bc-time">⏱ 10 min</span>
+        </div>
+        <span class="bc-icon">💰</span>
+        <div class="bc-title">¿Qué es el Revenue?</div>
+        <p class="bc-subtitle">El combustible de la startup. La señal más honesta de que el mercado te quiere.</p>
+        <div class="bc-tags">
+          <span class="bc-tag tag-b1">Revenue</span>
+          <span class="bc-tag tag-b1">4 modelos</span>
+          <span class="bc-tag tag-b1">Revenue ≠ Ganancia</span>
+        </div>
+      </div>
+      <div class="bc-footer">
+        <span class="bc-footer-label">Interactivo · 4 modelos explorables</span>
+        <span class="bc-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- BLOQUE 2 -->
+    <a class="block-card" href="bloque2_costos_gastos.html">
+      <div class="bc-accent acc-b2"></div>
+      <div class="bc-top">
+        <div class="bc-header">
+          <span class="bc-bloque bloque-b2">Bloque 2</span>
+          <span class="bc-time">⏱ 10 min</span>
+        </div>
+        <span class="bc-icon">⚖️</span>
+        <div class="bc-title">Costos vs Gastos</div>
+        <p class="bc-subtitle">Las dos fuerzas que frenan la bicicleta. No son lo mismo y confundirlas puede costarte el negocio.</p>
+        <div class="bc-tags">
+          <span class="bc-tag tag-b2">COGS</span>
+          <span class="bc-tag tag-b2">OPEX</span>
+          <span class="bc-tag tag-b2">Margen bruto</span>
+          <span class="bc-tag tag-b2">Simulador</span>
+        </div>
+      </div>
+      <div class="bc-footer">
+        <span class="bc-footer-label">Quiz clasificador · Calculadora de margen</span>
+        <span class="bc-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- BLOQUE 3 -->
+    <a class="block-card" href="bloque3_unit_economics.html">
+      <div class="bc-accent acc-b3"></div>
+      <div class="bc-top">
+        <div class="bc-header">
+          <span class="bc-bloque bloque-b3">Bloque 3</span>
+          <span class="bc-time">⏱ 15 min</span>
+        </div>
+        <span class="bc-icon">📐</span>
+        <div class="bc-title">Unit Economics</div>
+        <p class="bc-subtitle">La física del negocio. Lo que ganas o pierdes por cada cliente antes de escalar.</p>
+        <div class="bc-tags">
+          <span class="bc-tag tag-b3">CAC</span>
+          <span class="bc-tag tag-b3">LTV</span>
+          <span class="bc-tag tag-b3">Ratio 3–5×</span>
+          <span class="bc-tag tag-b3">Calculadora</span>
+        </div>
+      </div>
+      <div class="bc-footer">
+        <span class="bc-footer-label">Calculadora LTV:CAC · Semáforo de salud</span>
+        <span class="bc-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- BLOQUE 4 -->
+    <a class="block-card" href="bloque4_ebitda.html">
+      <div class="bc-accent acc-b4"></div>
+      <div class="bc-top">
+        <div class="bc-header">
+          <span class="bc-bloque bloque-b4">Bloque 4</span>
+          <span class="bc-time">⏱ 15 min</span>
+        </div>
+        <span class="bc-icon">🏥</span>
+        <div class="bc-title">EBITDA</div>
+        <p class="bc-subtitle">La prueba de vida. La métrica que todo inversor, banco y acelerador te va a pedir.</p>
+        <div class="bc-tags">
+          <span class="bc-tag tag-b4">EBITDA</span>
+          <span class="bc-tag tag-b4">Waterfall</span>
+          <span class="bc-tag tag-b4">Breakeven</span>
+          <span class="bc-tag tag-b4">P&L</span>
+        </div>
+      </div>
+      <div class="bc-footer">
+        <span class="bc-footer-label">Cascada P&L paso a paso · Breakeven chart</span>
+        <span class="bc-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- GLOSARIO — full width -->
+    <a class="block-card glos-card" href="glosario_startup_jargon.html">
+      <div class="bc-accent acc-glos"></div>
+      <div class="bc-top">
+        <div class="glos-inner">
+          <div>
+            <div class="bc-header" style="margin-bottom:0.75rem">
+              <span class="bc-bloque bloque-glos">Recurso del instructor</span>
+              <span class="bc-time">📖 Referencia</span>
+            </div>
+            <span class="bc-icon" style="font-size:32px; display:inline-block; margin-bottom:8px">🗂️</span>
+            <div class="bc-title">Startup Jargon</div>
+            <p class="bc-subtitle" style="max-width:500px">El idioma del ecosistema global. 36 términos en inglés que todo emprendedor boliviano necesita dominar para hablar con inversores, aceleradoras y fondos.</p>
+            <div class="glos-terms-preview">
+              <span class="glos-term-chip">Runway</span>
+              <span class="glos-term-chip">Burn Rate</span>
+              <span class="glos-term-chip">Cap Table</span>
+              <span class="glos-term-chip">Term Sheet</span>
+              <span class="glos-term-chip">PMF</span>
+              <span class="glos-term-chip">Vesting</span>
+              <span class="glos-term-chip">Due Diligence</span>
+              <span class="glos-term-chip">+ 29 más →</span>
+            </div>
+          </div>
+          <div class="glos-big-num">36</div>
+        </div>
+      </div>
+      <div class="bc-footer">
+        <span class="bc-footer-label">Búsqueda en tiempo real · 5 categorías · Ejemplos en inglés real</span>
+        <span class="bc-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Bicycle note -->
+  <div style="background:rgba(197,165,90,0.06); border:1px solid rgba(197,165,90,0.15); border-radius:14px; padding:1.5rem 1.75rem; display:flex; gap:16px; align-items:flex-start;">
+    <span style="font-size:28px; flex-shrink:0;">🚲</span>
+    <div>
+      <div style="font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--gold); margin-bottom:6px;">La analogía de la bicicleta</div>
+      <p style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.7; max-width:620px;">
+        <strong style="color:rgba(255,255,255,0.8)">Rueda delantera</strong> — Ciclo operativo: Revenue → Unit Economics → Margen → Crecimiento. La señal de que el mercado te quiere.<br>
+        <strong style="color:rgba(255,255,255,0.8)">Rueda trasera</strong> — Ciclo de valor: Financiamiento → Inversión → Operación → EBITDA. La señal de que tu modelo es sostenible.<br>
+        <strong style="color:rgba(255,255,255,0.8)">La cadena</strong> — El Runway. El tiempo que le queda a la empresa antes de quedarse sin efectivo. Si se rompe, no importa cuánto pedaleen.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <div class="footer-left">
+    <strong>FC Advisory</strong> · Strategic & Financial Consulting<br>
+    Instructor: <strong>Freddy Chumacero</strong> · Director · Santa Cruz de la Sierra, Bolivia<br>
+    Innova Santa Cruz – Innova Up CAINCO
+  </div>
+  <div class="footer-right">
+    <span class="footer-badge">Bolivia · Perú · Paraguay · Ecuador · Colombia</span>
+    <span class="footer-badge">fcadvisory.net</span>
+  </div>
+</div>
+
+</body>
+</html>

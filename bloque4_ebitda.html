@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 4 — EBITDA · FC Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1B2A4A;
+  --navy2: #243660;
+  --gold: #C5A55A;
+  --gold2: #E8D5A3;
+  --cream: #FAF8F3;
+  --ink: #1B2A4A;
+  --ink2: #4A5878;
+  --ink3: #8A95A8;
+  --border: rgba(27,42,74,0.10);
+  --green: #1D9E75;
+  --green-bg: #E1F5EE;
+  --green-dark: #085041;
+  --blue: #185FA5;
+  --blue-bg: #E6F1FB;
+  --amber: #7A4F00;
+  --amber-mid: #BA7517;
+  --amber-bg: #FFF3DC;
+  --red: #A32D2D;
+  --red-bg: #FCEBEB;
+  --coral: #993C1D;
+  --coral-bg: #FAECE7;
+  --purple: #3C3489;
+  --purple-bg: #EEEDFE;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  padding: 3rem 2.5rem 2.5rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -70px; right: -70px;
+  width: 320px; height: 320px; border-radius: 50%;
+  border: 50px solid rgba(197,165,90,0.07); pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -30px; left: 8%;
+  width: 180px; height: 180px; border-radius: 50%;
+  border: 24px solid rgba(197,165,90,0.04); pointer-events: none;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold);
+  background: rgba(197,165,90,0.12);
+  padding: 4px 12px; border-radius: 99px; margin-bottom: 1.25rem;
+}
+.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(44px, 10vw, 88px);
+  font-weight: 800; color: rgba(255,255,255,0.15);
+  line-height: 0.95; margin-bottom: 0.25rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 em {
+  color: var(--gold); font-style: normal;
+  text-shadow: 0 0 60px rgba(197,165,90,0.3);
+}
+.hero-expand {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 1.25rem;
+}
+.hero-letter {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700;
+  padding: 4px 10px; border-radius: 6px;
+}
+.hl-e  { background: rgba(29,158,117,0.2); color: #9FE1CB; }
+.hl-b  { background: rgba(55,138,221,0.2); color: #85B7EB; }
+.hl-i  { background: rgba(186,117,23,0.2); color: #FAC775; }
+.hl-t  { background: rgba(215,90,48,0.2);  color: #F0997B; }
+.hl-d  { background: rgba(127,119,221,0.2);color: #AFA9EC; }
+.hl-a  { background: rgba(197,165,90,0.2); color: var(--gold2); }
+.hero-sub { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 500px; line-height: 1.6; }
+
+/* SECTIONS */
+section { padding: 2.5rem 2.5rem; }
+.section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.5rem; }
+.section-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.section-sub { font-size: 14px; color: var(--ink3); margin-bottom: 1.75rem; line-height: 1.6; }
+
+/* SIGLAS */
+.siglas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px; margin-bottom: 2rem;
+}
+.sigla-card {
+  border-radius: 10px; padding: 1.1rem 1.25rem;
+  border: 1px solid transparent;
+}
+.sigla-letter { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 2px; }
+.sigla-word { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.sigla-def { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+/* WATERFALL — construcción paso a paso */
+.waterfall {
+  background: #fff; border-radius: 14px;
+  border: 1px solid var(--border); overflow: hidden;
+  margin-bottom: 2rem;
+}
+.wf-header {
+  background: var(--navy); padding: 1.25rem 1.75rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.wf-header h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff; }
+.wf-header p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+.wf-steps { padding: 1.5rem 1.75rem; }
+.wf-step {
+  display: flex; align-items: stretch; gap: 0;
+  margin-bottom: 4px; cursor: pointer;
+  opacity: 0.35; transition: opacity 0.25s;
+  border-radius: 8px; overflow: hidden;
+}
+.wf-step.visible { opacity: 1; }
+.wf-step.active-step { box-shadow: 0 0 0 2px var(--gold); }
+
+.wf-left {
+  width: 36px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: #fff;
+}
+.wf-mid { flex: 1; padding: 10px 14px; }
+.wf-row-label { font-size: 13px; font-weight: 500; color: var(--ink); }
+.wf-row-sub { font-size: 11px; color: var(--ink3); margin-top: 1px; }
+.wf-right {
+  min-width: 90px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: flex-end;
+  font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+}
+
+.step-revenue  { background: var(--green-bg); }
+.step-revenue .wf-left { background: var(--green); }
+.step-revenue .wf-right { color: var(--green-dark); }
+
+.step-cogs { background: var(--coral-bg); }
+.step-cogs .wf-left { background: var(--coral); }
+.step-cogs .wf-right { color: var(--coral); }
+
+.step-gross { background: var(--blue-bg); }
+.step-gross .wf-left { background: var(--blue); }
+.step-gross .wf-right { color: var(--blue); }
+
+.step-opex { background: var(--amber-bg); }
+.step-opex .wf-left { background: var(--amber-mid); }
+.step-opex .wf-right { color: var(--amber); }
+
+.step-ebitda { background: #243660; }
+.step-ebitda .wf-left { background: var(--gold); }
+.step-ebitda .wf-row-label { color: #fff; }
+.step-ebitda .wf-row-sub { color: rgba(255,255,255,0.5); }
+.step-ebitda .wf-right { color: var(--gold); }
+
+.wf-divider {
+  height: 1px; background: var(--border);
+  margin: 6px 0;
+}
+
+.wf-explain {
+  margin-top: 1rem; padding: 1rem 1.25rem;
+  border-radius: 8px; font-size: 13px; line-height: 1.65;
+  background: var(--cream); color: var(--ink2);
+  min-height: 52px; transition: all 0.2s;
+  border-left: 3px solid var(--gold);
+}
+
+.wf-btn-row {
+  display: flex; gap: 8px; margin-top: 1.25rem; flex-wrap: wrap;
+}
+.wf-btn {
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  padding: 8px 18px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--cream); color: var(--ink2); cursor: pointer;
+  transition: all 0.15s;
+}
+.wf-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.wf-btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* CALCULADORA EBITDA */
+.calc-wrap {
+  background: #fff; border-radius: 14px;
+  border: 1px solid var(--border); overflow: hidden; margin-bottom: 2rem;
+}
+.calc-header {
+  background: var(--navy); padding: 1.25rem 1.75rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.calc-header h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff; }
+.calc-header p { font-size: 12px; color: rgba(255,255,255,0.5); }
+.calc-icon { font-size: 24px; }
+
+.calc-body { padding: 1.75rem; }
+.calc-desc { font-size: 13px; color: var(--ink3); margin-bottom: 1.5rem; line-height: 1.6; }
+
+.sl-section-title {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 1rem;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.sl-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.sl-label { font-size: 13px; color: var(--ink2); min-width: 140px; }
+.sl-val { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; min-width: 70px; text-align: right; }
+input[type=range] { flex: 1; cursor: pointer; }
+
+.ebitda-cascade {
+  margin-top: 1.5rem; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.ec-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.ec-row:last-child { border-bottom: none; }
+.ec-row.total { background: var(--navy); }
+.ec-label { font-size: 13px; color: var(--ink2); }
+.ec-label.total { color: rgba(255,255,255,0.7); font-weight: 500; }
+.ec-val { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+
+.ebitda-verdict {
+  margin-top: 1rem; padding: 1rem 1.25rem;
+  border-radius: 10px; font-size: 13px; font-weight: 500; line-height: 1.6;
+}
+.ev-positive { background: var(--green-bg); color: var(--green-dark); }
+.ev-zero { background: var(--blue-bg); color: var(--blue); }
+.ev-negative { background: var(--amber-bg); color: var(--amber); }
+.ev-critical { background: var(--red-bg); color: var(--red); }
+
+/* BREAKEVEN */
+.breakeven-wrap {
+  background: #fff; border-radius: 14px;
+  border: 1px solid var(--border); padding: 1.75rem;
+  margin-bottom: 2rem;
+}
+.breakeven-wrap h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.breakeven-wrap p { font-size: 13px; color: var(--ink3); margin-bottom: 1.5rem; line-height: 1.6; }
+
+.be-chart { position: relative; height: 180px; margin-bottom: 1rem; }
+.be-canvas { width: 100%; height: 100%; }
+
+.be-slider-row { display: flex; align-items: center; gap: 12px; }
+.be-result {
+  margin-top: 1rem; padding: 10px 14px;
+  border-radius: 8px; font-size: 13px; font-weight: 500;
+}
+
+/* POR QUÉ IMPORTA */
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px; margin-bottom: 2rem;
+}
+.why-card {
+  background: #fff; border-radius: 10px;
+  border: 1px solid var(--border); padding: 1.25rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.why-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(27,42,74,0.07); }
+.why-icon { font-size: 24px; margin-bottom: 8px; }
+.why-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.why-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* RUEDA TRASERA */
+.rueda-wrap {
+  background: var(--navy); border-radius: 14px;
+  padding: 2rem; margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+}
+.rueda-content h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
+.rueda-content p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 0.75rem; }
+.rueda-content strong { color: var(--gold); font-weight: 500; }
+
+/* REGLAS */
+.rule-row { display: flex; flex-direction: column; gap: 12px; }
+.rule-box {
+  background: var(--navy); border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.rule-num { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--gold); line-height: 1; flex-shrink: 0; min-width: 36px; }
+.rule-content h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.rule-content p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* BACK BUTTON */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  padding: 6px 14px 6px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 1.5rem;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.back-btn:hover {
+  color: var(--gold);
+  border-color: rgba(197,165,90,0.4);
+  background: rgba(197,165,90,0.08);
+}
+.back-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* FOOTER */
+footer {
+  background: var(--navy); padding: 1.25rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: rgba(255,255,255,0.4);
+  border-top: 2px solid var(--gold);
+}
+footer strong { color: var(--gold); font-weight: 500; }
+
+/* ANIM */
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.hero { animation: fadeUp 0.35s ease both; }
+section:nth-child(2) { animation: fadeUp 0.35s 0.05s ease both; }
+section:nth-child(3) { animation: fadeUp 0.35s 0.10s ease both; }
+section:nth-child(4) { animation: fadeUp 0.35s 0.15s ease both; }
+section:nth-child(5) { animation: fadeUp 0.35s 0.20s ease both; }
+section:nth-child(6) { animation: fadeUp 0.35s 0.25s ease both; }
+section:nth-child(7) { animation: fadeUp 0.35s 0.30s ease both; }
+
+@media (max-width: 580px) {
+  .hero, section, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .siglas-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .rueda-wrap { flex-direction: column; }
+  .sl-label { min-width: 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <a class="back-btn" href="dashboard_masterclass.html">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+    Volver al Dashboard
+  </a>
+  <div class="pill"><span class="pill-dot"></span>Bloque 4 · 15 min</div>
+  <h1>E<em>B</em>ITDA</h1>
+  <div class="hero-expand">
+    <span class="hero-letter hl-e">E · Earnings</span>
+    <span class="hero-letter hl-b">B · Before</span>
+    <span class="hero-letter hl-i">I · Interest</span>
+    <span class="hero-letter hl-t">T · Taxes</span>
+    <span class="hero-letter hl-d">D · Depreciation</span>
+    <span class="hero-letter hl-a">A · Amortization</span>
+  </div>
+  <p class="hero-sub">La prueba de vida de tu startup. La métrica que todo inversor, banco y acelerador te va a pedir.</p>
+</div>
+
+<!-- SIGLAS -->
+<section>
+  <p class="section-label">¿Qué significa cada letra?</p>
+  <h2 class="section-title">Decodificando el acrónimo</h2>
+  <p class="section-sub">Antes de usarlo, hay que entender qué estamos "sacando" de la ecuación y por qué tiene sentido hacerlo.</p>
+
+  <div class="siglas-grid">
+    <div class="sigla-card" style="background:var(--green-bg); border-color:rgba(29,158,117,0.2)">
+      <div class="sigla-letter" style="color:var(--green)">E</div>
+      <div class="sigla-word" style="color:var(--green-dark)">Earnings</div>
+      <p class="sigla-def">Las ganancias operativas de tu empresa. El punto de partida.</p>
+    </div>
+    <div class="sigla-card" style="background:var(--blue-bg); border-color:rgba(24,95,165,0.2)">
+      <div class="sigla-letter" style="color:var(--blue)">B</div>
+      <div class="sigla-word" style="color:var(--blue)">Before</div>
+      <p class="sigla-def">Antes de restar los siguientes cuatro conceptos.</p>
+    </div>
+    <div class="sigla-card" style="background:var(--amber-bg); border-color:rgba(186,117,23,0.2)">
+      <div class="sigla-letter" style="color:var(--amber)">I</div>
+      <div class="sigla-word" style="color:var(--amber)">Interest</div>
+      <p class="sigla-def">Los intereses de deudas y préstamos. Depende de cómo financiaste la empresa, no de qué tan bien opera.</p>
+    </div>
+    <div class="sigla-card" style="background:var(--coral-bg); border-color:rgba(153,60,29,0.2)">
+      <div class="sigla-letter" style="color:var(--coral)">T</div>
+      <div class="sigla-word" style="color:var(--coral)">Taxes</div>
+      <p class="sigla-def">Los impuestos. Varían por país, régimen y año. No dicen nada del modelo de negocio.</p>
+    </div>
+    <div class="sigla-card" style="background:var(--purple-bg); border-color:rgba(60,52,137,0.2)">
+      <div class="sigla-letter" style="color:var(--purple)">D</div>
+      <div class="sigla-word" style="color:var(--purple)">Depreciation</div>
+      <p class="sigla-def">El desgaste contable de activos físicos. Tu laptop no vale lo mismo hoy que hace 3 años, aunque siga funcionando.</p>
+    </div>
+    <div class="sigla-card" style="background: #FFF8EC; border-color:rgba(197,165,90,0.3)">
+      <div class="sigla-letter" style="color:var(--gold)">A</div>
+      <div class="sigla-word" style="color:#7A5C00">Amortization</div>
+      <p class="sigla-def">El desgaste de activos intangibles: patentes, licencias, software. Contable, no real.</p>
+    </div>
+  </div>
+
+  <div style="background:var(--navy); border-radius:12px; padding:1.25rem 1.5rem; color:rgba(255,255,255,0.75); font-size:14px; line-height:1.7;">
+    💡 <strong style="color:var(--gold)">¿Por qué sacamos esas cuatro cosas?</strong> Porque intereses, impuestos, depreciación y amortización dependen de decisiones financieras, del país donde operas o de normas contables — <em>no de qué tan bien funciona tu operación central</em>. El EBITDA te muestra la salud del negocio en su núcleo puro.
+  </div>
+</section>
+
+<!-- WATERFALL INTERACTIVO -->
+<section style="background:#fff; padding-top:2rem; padding-bottom:2.5rem;">
+  <p class="section-label">Construcción paso a paso</p>
+  <h2 class="section-title">Cómo se construye el EBITDA</h2>
+  <p class="section-sub">Avanza línea por línea para ver cómo se llega al EBITDA desde el revenue. Toca cada fila o usa los botones.</p>
+
+  <div class="waterfall">
+    <div class="wf-header">
+      <span style="font-size:26px">📊</span>
+      <div>
+        <h3>NutriBox Bolivia — Estado de Resultados</h3>
+        <p>Startup de cajas de comida saludable · Mes tipo</p>
+      </div>
+    </div>
+    <div class="wf-steps">
+
+      <div class="wf-step step-revenue" id="wf-0" onclick="revealStep(0)">
+        <div class="wf-left">1</div>
+        <div class="wf-mid">
+          <div class="wf-row-label">Revenue</div>
+          <div class="wf-row-sub">Ingresos por ventas del mes</div>
+        </div>
+        <div class="wf-right">Bs 100.000</div>
+      </div>
+
+      <div class="wf-step step-cogs" id="wf-1" onclick="revealStep(1)">
+        <div class="wf-left">2</div>
+        <div class="wf-mid">
+          <div class="wf-row-label">− Costos directos (COGS)</div>
+          <div class="wf-row-sub">Ingredientes, empaque, repartidores</div>
+        </div>
+        <div class="wf-right" style="color:var(--coral)">− Bs 40.000</div>
+      </div>
+
+      <div class="wf-divider"></div>
+
+      <div class="wf-step step-gross" id="wf-2" onclick="revealStep(2)">
+        <div class="wf-left">=</div>
+        <div class="wf-mid">
+          <div class="wf-row-label">Gross Profit (Ganancia Bruta)</div>
+          <div class="wf-row-sub">Revenue − COGS · Margen bruto: 60%</div>
+        </div>
+        <div class="wf-right">Bs 60.000</div>
+      </div>
+
+      <div class="wf-step step-opex" id="wf-3" onclick="revealStep(3)">
+        <div class="wf-left">3</div>
+        <div class="wf-mid">
+          <div class="wf-row-label">− Gastos operativos (OPEX)</div>
+          <div class="wf-row-sub">Arriendo, salarios, marketing, software</div>
+        </div>
+        <div class="wf-right" style="color:var(--amber)">− Bs 35.000</div>
+      </div>
+
+      <div class="wf-divider"></div>
+
+      <div class="wf-step step-ebitda" id="wf-4" onclick="revealStep(4)">
+        <div class="wf-left">=</div>
+        <div class="wf-mid">
+          <div class="wf-row-label" style="font-family:'Syne',sans-serif; font-size:15px; font-weight:700;">EBITDA</div>
+          <div class="wf-row-sub">La salud operativa pura del negocio</div>
+        </div>
+        <div class="wf-right" style="font-size:18px;">Bs 25.000</div>
+      </div>
+
+      <div class="wf-explain" id="wf-explain">
+        👆 Toca la primera fila para empezar a construir el EBITDA línea por línea.
+      </div>
+
+      <div class="wf-btn-row">
+        <button class="wf-btn primary" onclick="nextStep()">Siguiente →</button>
+        <button class="wf-btn" onclick="resetSteps()">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section>
+  <p class="section-label">Calculadora interactiva</p>
+  <h2 class="section-title">Simula el EBITDA de tu startup</h2>
+  <p class="section-sub">Ajusta los sliders con los números de tu proyecto y observa el EBITDA resultante en tiempo real.</p>
+
+  <div class="calc-wrap">
+    <div class="calc-header">
+      <span class="calc-icon">⚙️</span>
+      <div>
+        <h3>Calculadora EBITDA</h3>
+        <p>En bolivianos · Período mensual</p>
+      </div>
+    </div>
+    <div class="calc-body">
+      <p class="calc-desc">Mueve cada slider para configurar tu modelo. El EBITDA se recalcula al instante.</p>
+
+      <div class="sl-section-title" style="color:var(--green)">📈 Ingresos</div>
+      <div class="sl-row">
+        <span class="sl-label">💰 Revenue mensual</span>
+        <input type="range" id="c-rev" min="5000" max="500000" value="80000" step="1000" oninput="calcEBITDA()">
+        <span class="sl-val" id="cv-rev" style="color:var(--green)">Bs 80.000</span>
+      </div>
+
+      <div class="sl-section-title" style="color:var(--coral); margin-top:1.25rem">📦 Costos directos (COGS)</div>
+      <div class="sl-row">
+        <span class="sl-label">🔢 % del revenue</span>
+        <input type="range" id="c-cogs" min="5" max="90" value="40" step="1" oninput="calcEBITDA()">
+        <span class="sl-val" id="cv-cogs" style="color:var(--coral)">40%</span>
+      </div>
+
+      <div class="sl-section-title" style="color:var(--amber); margin-top:1.25rem">🏢 Gastos operativos (OPEX)</div>
+      <div class="sl-row">
+        <span class="sl-label">🏠 Arriendo + servicios</span>
+        <input type="range" id="c-rent" min="0" max="30000" value="8000" step="500" oninput="calcEBITDA()">
+        <span class="sl-val" id="cv-rent" style="color:var(--amber)">Bs 8.000</span>
+      </div>
+      <div class="sl-row">
+        <span class="sl-label">👥 Salarios fijos</span>
+        <input type="range" id="c-sal" min="0" max="80000" value="15000" step="500" oninput="calcEBITDA()">
+        <span class="sl-val" id="cv-sal" style="color:var(--amber)">Bs 15.000</span>
+      </div>
+      <div class="sl-row">
+        <span class="sl-label">📣 Marketing / mkt</span>
+        <input type="range" id="c-mkt" min="0" max="30000" value="5000" step="500" oninput="calcEBITDA()">
+        <span class="sl-val" id="cv-mkt" style="color:var(--amber)">Bs 5.000</span>
+      </div>
+
+      <div class="ebitda-cascade" id="ebitda-cascade">
+        <div class="ec-row" style="background:var(--green-bg)">
+          <span class="ec-label">Revenue</span>
+          <span class="ec-val" id="ec-rev" style="color:var(--green)">—</span>
+        </div>
+        <div class="ec-row" style="background:var(--coral-bg)">
+          <span class="ec-label">− COGS</span>
+          <span class="ec-val" id="ec-cogs" style="color:var(--coral)">—</span>
+        </div>
+        <div class="ec-row" style="background:var(--blue-bg)">
+          <span class="ec-label">= Gross Profit</span>
+          <span class="ec-val" id="ec-gross" style="color:var(--blue)">—</span>
+        </div>
+        <div class="ec-row" style="background:var(--amber-bg)">
+          <span class="ec-label">− OPEX total</span>
+          <span class="ec-val" id="ec-opex" style="color:var(--amber)">—</span>
+        </div>
+        <div class="ec-row total">
+          <span class="ec-label total" style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;">= EBITDA</span>
+          <span class="ec-val" id="ec-ebitda" style="color:var(--gold); font-size:20px;">—</span>
+        </div>
+      </div>
+
+      <div class="ebitda-verdict" id="ebitda-verdict"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BREAKEVEN -->
+<section style="background:#fff; padding-top:2rem; padding-bottom:2.5rem;">
+  <p class="section-label">El punto clave</p>
+  <h2 class="section-title">El breakeven — punto de quiebre</h2>
+  <p class="section-sub">Todo inversor te preguntará: ¿cuándo alcanzas EBITDA positivo? Este gráfico muestra el momento exacto en que tu operación deja de perder y empieza a generar valor.</p>
+
+  <div class="breakeven-wrap">
+    <h3>Simulador de breakeven mensual</h3>
+    <p>Ajusta cuántas unidades vendes por mes. La línea roja son tus gastos fijos. La verde es tu margen acumulado. El cruce es el breakeven.</p>
+
+    <div class="be-chart">
+      <canvas id="be-canvas" class="be-canvas"></canvas>
+    </div>
+
+    <div class="be-slider-row">
+      <span style="font-size:13px; color:var(--ink2); min-width:130px">📦 Unidades/mes</span>
+      <input type="range" id="be-units" min="10" max="500" value="120" step="5" oninput="drawBE()">
+      <span id="be-units-val" style="font-family:'Syne',sans-serif; font-size:14px; font-weight:700; min-width:50px; text-align:right; color:var(--navy)">120</span>
+    </div>
+    <div class="be-slider-row" style="margin-top:8px">
+      <span style="font-size:13px; color:var(--ink2); min-width:130px">💵 Margen/unidad</span>
+      <input type="range" id="be-margin" min="5" max="150" value="30" step="5" oninput="drawBE()">
+      <span id="be-margin-val" style="font-family:'Syne',sans-serif; font-size:14px; font-weight:700; min-width:50px; text-align:right; color:var(--green)">Bs 30</span>
+    </div>
+    <div class="be-slider-row" style="margin-top:8px">
+      <span style="font-size:13px; color:var(--ink2); min-width:130px">🏢 Gastos fijos/mes</span>
+      <input type="range" id="be-fixed" min="1000" max="100000" value="25000" step="500" oninput="drawBE()">
+      <span id="be-fixed-val" style="font-family:'Syne',sans-serif; font-size:14px; font-weight:700; min-width:70px; text-align:right; color:var(--coral)">Bs 25.000</span>
+    </div>
+
+    <div class="be-result" id="be-result"></div>
+  </div>
+</section>
+
+<!-- POR QUÉ LO USAN LOS INVERSORES -->
+<section>
+  <p class="section-label">¿Por qué importa tanto?</p>
+  <h2 class="section-title">Lo que el EBITDA le dice al mundo</h2>
+  <p class="section-sub">Cuatro razones por las que esta métrica domina las conversaciones de inversión, crédito y valoración.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <div class="why-title">Comparable entre países</div>
+      <p class="why-desc">Elimina impuestos que varían por legislación local. Una startup en Bolivia y otra en Colombia se comparan con el mismo EBITDA.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏦</div>
+      <div class="why-title">Neutral a la deuda</div>
+      <p class="why-desc">Los intereses de un préstamo no aparecen. El EBITDA muestra la operación, sin importar si te financiaste con equity o deuda.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚙️</div>
+      <div class="why-title">Operación pura</div>
+      <p class="why-desc">Sin efectos contables de depreciación ni amortización. Ves la realidad de caja operativa, no los ajustes de papel.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📐</div>
+      <div class="why-title">Base de valuación</div>
+      <p class="why-desc">Muchas empresas se valúan como múltiplo del EBITDA. "Esta empresa vale 8× su EBITDA" es una frase que escucharás en toda negociación.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RUEDA TRASERA -->
+<section style="background:var(--cream)">
+  <p class="section-label">Conexión con la bicicleta</p>
+  <h2 class="section-title">Esta es la rueda trasera</h2>
+
+  <div class="rueda-wrap">
+    <svg width="120" height="120" viewBox="0 0 120 120" style="flex-shrink:0">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(197,165,90,0.25)" stroke-width="10"/>
+      <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(197,165,90,0.12)" stroke-width="2"/>
+      <circle cx="60" cy="60" r="8" fill="var(--gold)" opacity="0.8"/>
+      <line x1="60" y1="52" x2="60" y2="14" stroke="rgba(197,165,90,0.5)" stroke-width="1.5"/>
+      <line x1="60" y1="68" x2="60" y2="106" stroke="rgba(197,165,90,0.5)" stroke-width="1.5"/>
+      <line x1="52" y1="60" x2="14" y2="60" stroke="rgba(197,165,90,0.5)" stroke-width="1.5"/>
+      <line x1="68" y1="60" x2="106" y2="60" stroke="rgba(197,165,90,0.5)" stroke-width="1.5"/>
+      <line x1="55" y1="53" x2="31" y2="29" stroke="rgba(197,165,90,0.35)" stroke-width="1.5"/>
+      <line x1="65" y1="67" x2="89" y2="91" stroke="rgba(197,165,90,0.35)" stroke-width="1.5"/>
+      <line x1="65" y1="53" x2="89" y2="29" stroke="rgba(197,165,90,0.35)" stroke-width="1.5"/>
+      <line x1="55" y1="67" x2="31" y2="91" stroke="rgba(197,165,90,0.35)" stroke-width="1.5"/>
+      <path d="M 60 8 A 52 52 0 1 0 106 72" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr2)"/>
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="rueda-content">
+      <h3>El ciclo de valor con EBITDA positivo</h3>
+      <p>Consigues <strong>financiamiento</strong> → lo inviertes en la operación → operas con eficiencia → el resultado es un <strong>EBITDA positivo</strong>. Eso demuestra que la inversión valió la pena y genera confianza para la siguiente ronda.</p>
+      <p>Un EBITDA negativo en etapa temprana es <strong>normal y esperado</strong>. Lo importante es tener claridad sobre <strong>cuándo cruzas a positivo</strong>. Eso es lo que todo inversor quiere ver.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGLAS -->
+<section style="background:#fff; padding-top:2rem; padding-bottom:2.5rem;">
+  <p class="section-label">Para no olvidar</p>
+  <h2 class="section-title">Las tres reglas</h2>
+  <div class="rule-row">
+    <div class="rule-box">
+      <div class="rule-num">01</div>
+      <div class="rule-content">
+        <h4>EBITDA positivo = la operación tiene vida propia</h4>
+        <p>Antes de pagar intereses, impuestos y ajustes contables, tu negocio genera más de lo que consume. Esa es la señal más limpia de que el modelo funciona.</p>
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">02</div>
+      <div class="rule-content">
+        <h4>En etapa temprana, el EBITDA negativo es normal</h4>
+        <p>No es una alarma — es el costo de construir. Lo crítico es tener visibilidad clara del breakeven: ¿en qué mes o a qué volumen de ventas llegas a EBITDA positivo?</p>
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">03</div>
+      <div class="rule-content">
+        <h4>Aprende a construirlo de memoria</h4>
+        <p>Revenue → menos COGS → Gross Profit → menos OPEX → EBITDA. Si puedes construir esa cascada con los números de tu startup en cualquier conversación, ya hablas el idioma de los inversores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><strong>FC Advisory</strong> · Innova Santa Cruz – Innova Up CAINCO</span>
+  <span>Bloque 4 de 4 · EBITDA</span>
+</footer>
+
+<script>
+// ── WATERFALL STEPPER ──
+const wfData = [
+  { id: 0, text: '📈 <strong>Revenue: Bs 100.000</strong> — Todo el dinero que entró este mes por ventas de cajas NutriBox. Es el punto de partida. Sin esto, no hay nada que analizar.' },
+  { id: 1, text: '📦 <strong>Menos COGS: Bs 40.000</strong> — Los ingredientes, el empaque y la comisión de cada repartidor. Costos que solo existieron porque vendiste. Representan el 40% del revenue.' },
+  { id: 2, text: '✅ <strong>Gross Profit: Bs 60.000</strong> — Lo que queda después de producir y entregar. Margen bruto del 60%. Este número dice si el modelo de producción es eficiente.' },
+  { id: 3, text: '🏢 <strong>Menos OPEX: Bs 35.000</strong> — Arriendo de la cocina, salarios del equipo, plan de Instagram, software. Estos gastos existieron aunque hubieras vendido cero cajas.' },
+  { id: 4, text: '⭐ <strong>EBITDA: Bs 25.000</strong> — La prueba de vida. Antes de intereses, impuestos y desgaste contable, NutriBox genera Bs 25.000 de valor operativo puro cada mes. ¡Este modelo funciona!' }
+];
+
+let currentStep = -1;
+
+function revealStep(idx) {
+  if (idx > currentStep + 1) return;
+  currentStep = Math.max(currentStep, idx);
+  for (let i = 0; i <= currentStep; i++) {
+    document.getElementById('wf-' + i).classList.add('visible');
+  }
+  document.getElementById('wf-explain').innerHTML = wfData[currentStep].text;
+  document.querySelectorAll('.wf-step').forEach((el, i) => {
+    el.classList.toggle('active-step', i === currentStep);
+  });
+}
+
+function nextStep() {
+  if (currentStep < 4) revealStep(currentStep + 1);
+}
+
+function resetSteps() {
+  currentStep = -1;
+  document.querySelectorAll('.wf-step').forEach(el => {
+    el.classList.remove('visible', 'active-step');
+  });
+  document.getElementById('wf-explain').innerHTML = '👆 Toca la primera fila para empezar a construir el EBITDA línea por línea.';
+}
+
+// ── CALCULADORA EBITDA ──
+function fmt(n) {
+  return 'Bs ' + Math.abs(n).toLocaleString('es-BO');
+}
+
+function calcEBITDA() {
+  const rev   = parseInt(document.getElementById('c-rev').value);
+  const cogsPct = parseInt(document.getElementById('c-cogs').value);
+  const rent  = parseInt(document.getElementById('c-rent').value);
+  const sal   = parseInt(document.getElementById('c-sal').value);
+  const mkt   = parseInt(document.getElementById('c-mkt').value);
+
+  document.getElementById('cv-rev').textContent  = fmt(rev);
+  document.getElementById('cv-cogs').textContent = cogsPct + '%';
+  document.getElementById('cv-rent').textContent = fmt(rent);
+  document.getElementById('cv-sal').textContent  = fmt(sal);
+  document.getElementById('cv-mkt').textContent  = fmt(mkt);
+
+  const cogs  = Math.round(rev * cogsPct / 100);
+  const gross = rev - cogs;
+  const opex  = rent + sal + mkt;
+  const ebitda = gross - opex;
+  const margin = Math.round(ebitda / rev * 100);
+
+  document.getElementById('ec-rev').textContent   = fmt(rev);
+  document.getElementById('ec-cogs').textContent  = '− ' + fmt(cogs);
+  document.getElementById('ec-gross').textContent = fmt(gross);
+  document.getElementById('ec-opex').textContent  = '− ' + fmt(opex);
+  document.getElementById('ec-ebitda').textContent = (ebitda >= 0 ? '' : '− ') + fmt(ebitda);
+  document.getElementById('ec-ebitda').style.color = ebitda >= 0 ? 'var(--gold)' : 'var(--red-bg)';
+
+  const verdict = document.getElementById('ebitda-verdict');
+  if (ebitda > 0 && margin >= 20) {
+    verdict.className = 'ebitda-verdict ev-positive';
+    verdict.innerHTML = `✅ EBITDA positivo de ${fmt(ebitda)} (${margin}% del revenue). Operación sólida. Por cada boliviano que vendes, ${margin} centavos son ganancia operativa pura.`;
+  } else if (ebitda > 0) {
+    verdict.className = 'ebitda-verdict ev-zero';
+    verdict.innerHTML = `📊 EBITDA positivo de ${fmt(ebitda)} (${margin}%). El modelo funciona, aunque el margen es ajustado. Busca reducir OPEX o mejorar el gross margin.`;
+  } else if (ebitda > -opex * 0.3) {
+    verdict.className = 'ebitda-verdict ev-negative';
+    verdict.innerHTML = `⚠️ EBITDA negativo: ${fmt(ebitda)}. Estás a ${fmt(Math.abs(ebitda))} de alcanzar el breakeven operativo. ¿Puedes subir el revenue o bajar algún gasto fijo?`;
+  } else {
+    verdict.className = 'ebitda-verdict ev-critical';
+    verdict.innerHTML = `🚨 EBITDA muy negativo: ${fmt(ebitda)}. Los gastos operativos superan ampliamente el gross profit. Revisa la estructura de costos antes de buscar inversión.`;
+  }
+}
+
+// ── BREAKEVEN CHART ──
+function drawBE() {
+  const canvas = document.getElementById('be-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth; const H = canvas.offsetHeight;
+  canvas.width = W * devicePixelRatio; canvas.height = H * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+
+  const units  = parseInt(document.getElementById('be-units').value);
+  const margin = parseInt(document.getElementById('be-margin').value);
+  const fixed  = parseInt(document.getElementById('be-fixed').value);
+
+  document.getElementById('be-units-val').textContent = units;
+  document.getElementById('be-margin-val').textContent = 'Bs ' + margin;
+  document.getElementById('be-fixed-val').textContent = 'Bs ' + fixed.toLocaleString('es-BO');
+
+  const maxUnits = Math.max(units * 1.4, fixed / margin * 1.6, 50);
+  const bePoint = fixed / margin; // breakeven en unidades
+
+  const pad = { t: 16, r: 16, b: 32, l: 54 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+
+  const maxY = Math.max(fixed * 1.4, margin * maxUnits * 0.8);
+
+  function xPos(u) { return pad.l + (u / maxUnits) * cw; }
+  function yPos(v) { return pad.t + ch - (v / maxY) * ch; }
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(27,42,74,0.06)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + ch * (i / 4);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+  }
+
+  // Fixed cost line (horizontal)
+  ctx.strokeStyle = '#D85A30';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 3]);
+  ctx.beginPath();
+  ctx.moveTo(pad.l, yPos(fixed));
+  ctx.lineTo(W - pad.r, yPos(fixed));
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Margin line (revenue accumulation)
+  ctx.strokeStyle = '#1D9E75';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, yPos(0));
+  for (let u = 0; u <= maxUnits; u += maxUnits / 100) {
+    ctx.lineTo(xPos(u), yPos(margin * u));
+  }
+  ctx.stroke();
+
+  // Fill below margin line up to fixed (loss zone)
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pad.l, yPos(0));
+  for (let u = 0; u <= Math.min(bePoint, maxUnits); u += maxUnits / 100) {
+    ctx.lineTo(xPos(u), yPos(margin * u));
+  }
+  ctx.lineTo(xPos(Math.min(bePoint, maxUnits)), yPos(fixed));
+  ctx.lineTo(pad.l, yPos(fixed));
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(163,45,45,0.07)';
+  ctx.fill();
+  ctx.restore();
+
+  // Fill above margin line (profit zone)
+  if (bePoint < maxUnits) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(xPos(bePoint), yPos(fixed));
+    for (let u = bePoint; u <= maxUnits; u += maxUnits / 100) {
+      ctx.lineTo(xPos(u), yPos(margin * u));
+    }
+    ctx.lineTo(xPos(maxUnits), yPos(fixed));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(29,158,117,0.10)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Breakeven point
+  if (bePoint <= maxUnits) {
+    const bx = xPos(bePoint); const by = yPos(fixed);
+    ctx.beginPath();
+    ctx.arc(bx, by, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.strokeStyle = '#1B2A4A';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#1B2A4A';
+    ctx.font = `bold ${11 * devicePixelRatio / devicePixelRatio}px "DM Sans", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('BE: ' + Math.ceil(bePoint) + ' u', bx, by - 12);
+  }
+
+  // Current units dot
+  const cx2 = xPos(units); const cy2 = yPos(margin * units);
+  ctx.beginPath();
+  ctx.arc(cx2, cy2, 5, 0, Math.PI * 2);
+  ctx.fillStyle = margin * units >= fixed ? '#1D9E75' : '#D85A30';
+  ctx.fill();
+
+  // Y axis labels
+  ctx.fillStyle = '#8A95A8'; ctx.font = `10px "DM Sans", sans-serif`; ctx.textAlign = 'right';
+  for (let i = 0; i <= 4; i++) {
+    const val = Math.round(maxY * (4 - i) / 4);
+    ctx.fillText('Bs ' + val.toLocaleString('es-BO'), pad.l - 4, pad.t + ch * (i / 4) + 4);
+  }
+
+  // Labels
+  ctx.font = `11px "DM Sans", sans-serif`; ctx.textAlign = 'left';
+  ctx.fillStyle = '#D85A30';
+  ctx.fillText('Gastos fijos', W - pad.r - 72, yPos(fixed) - 6);
+  ctx.fillStyle = '#1D9E75';
+  ctx.fillText('Margen acum.', pad.l + 4, yPos(margin * maxUnits * 0.15));
+
+  // BE result
+  const result = document.getElementById('be-result');
+  const currentMargin = margin * units;
+  if (bePoint <= units) {
+    const surplus = currentMargin - fixed;
+    result.style.background = '#E1F5EE'; result.style.color = '#085041';
+    result.innerHTML = `✅ Con ${units} unidades/mes ya superaste el breakeven. Tu EBITDA estimado es Bs ${surplus.toLocaleString('es-BO')}. El breakeven es a las <strong>${Math.ceil(bePoint)} unidades</strong>.`;
+  } else {
+    const gap = fixed - currentMargin;
+    result.style.background = '#FFF3DC'; result.style.color = '#7A4F00';
+    result.innerHTML = `⚠️ Aún no alcanzas el breakeven. Necesitas <strong>${Math.ceil(bePoint)} unidades/mes</strong> para cubrir gastos fijos. Te faltan ${(Math.ceil(bePoint) - units)} unidades más. Déficit actual: Bs ${gap.toLocaleString('es-BO')}.`;
+  }
+}
+
+// Init
+calcEBITDA();
+setTimeout(drawBE, 100);
+window.addEventListener('resize', drawBE);
+</script>
+</body>
+</html>

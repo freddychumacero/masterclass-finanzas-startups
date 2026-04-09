@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 1 — Revenue · FC Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1B2A4A;
+  --navy2: #243660;
+  --gold: #C5A55A;
+  --gold2: #E8D5A3;
+  --cream: #FAF8F3;
+  --ink: #1B2A4A;
+  --ink2: #4A5878;
+  --ink3: #8A95A8;
+  --border: rgba(27,42,74,0.10);
+  --green: #1D9E75;
+  --green-bg: #E1F5EE;
+  --amber: #BA7517;
+  --amber-bg: #FFF3DC;
+  --blue: #185FA5;
+  --blue-bg: #E6F1FB;
+  --coral: #993C1D;
+  --coral-bg: #FAECE7;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  padding: 3rem 2.5rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 40px solid rgba(197,165,90,0.08);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  border: 25px solid rgba(197,165,90,0.05);
+  pointer-events: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(197,165,90,0.12);
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 1.25rem;
+}
+
+.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 7vw, 64px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.0;
+  margin-bottom: 0.5rem;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  max-width: 480px;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.hero-stat-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-stat { }
+.hero-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+}
+
+/* SECTION */
+section { padding: 2.5rem 2.5rem; }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+/* DEFINITION CARD */
+.def-card {
+  background: var(--navy);
+  border-radius: 16px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.def-card::before {
+  content: '"';
+  font-family: 'Syne', sans-serif;
+  font-size: 160px;
+  font-weight: 800;
+  color: rgba(197,165,90,0.08);
+  position: absolute;
+  top: -20px; left: 16px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.def-card p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.85);
+  position: relative;
+  z-index: 1;
+}
+
+.def-card strong { color: var(--gold); font-weight: 500; }
+
+/* VERSUS */
+.versus-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+  margin-bottom: 2rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.versus-col {
+  padding: 1.5rem;
+  background: #fff;
+}
+
+.versus-col.yes { border-right: 1px solid var(--border); }
+
+.versus-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  padding: 0 1rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.15em;
+}
+
+.versus-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.tag-yes { background: var(--green-bg); color: var(--green); }
+.tag-no { background: var(--coral-bg); color: var(--coral); }
+
+.versus-col h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.versus-col ul { list-style: none; }
+.versus-col ul li {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.5;
+  padding: 4px 0;
+  padding-left: 14px;
+  position: relative;
+}
+.versus-col ul li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--ink3);
+}
+
+/* MODELS */
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.model-card {
+  border-radius: 12px;
+  padding: 1.25rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+
+.model-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(27,42,74,0.10);
+}
+
+.model-card.active {
+  border-color: var(--navy);
+}
+
+.model-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.model-card.active::after { opacity: 1; }
+
+.model-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.model-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.model-tagline {
+  font-size: 12px;
+  color: var(--ink3);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.model-example-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 2px;
+}
+
+.model-example {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* MODEL DETAIL */
+.model-detail {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  min-height: 180px;
+  transition: opacity 0.2s;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.detail-icon { font-size: 32px; }
+
+.detail-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.detail-body {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.detail-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--ink2);
+  background: var(--cream);
+}
+
+/* RULE BOX */
+.rule-box {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+}
+
+.rule-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 40px;
+}
+
+.rule-content h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.rule-content p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+
+/* FORMULA */
+.formula-strip {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.f-block {
+  text-align: center;
+  padding: 10px 18px;
+  border-radius: 8px;
+  min-width: 110px;
+}
+
+.f-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.f-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.f-op {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink3);
+}
+
+/* BACK BUTTON */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  padding: 6px 14px 6px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 1.5rem;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.back-btn:hover {
+  color: var(--gold);
+  border-color: rgba(197,165,90,0.4);
+  background: rgba(197,165,90,0.08);
+}
+.back-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* FOOTER */
+footer {
+  background: var(--navy);
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  border-top: 2px solid var(--gold);
+}
+
+footer strong { color: var(--gold); font-weight: 500; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero, section { animation: fadeUp 0.4s ease both; }
+section:nth-child(2) { animation-delay: 0.05s; }
+section:nth-child(3) { animation-delay: 0.10s; }
+section:nth-child(4) { animation-delay: 0.15s; }
+section:nth-child(5) { animation-delay: 0.20s; }
+
+@media (max-width: 580px) {
+  .hero, section, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .versus-grid { grid-template-columns: 1fr; }
+  .versus-divider { writing-mode: horizontal-tb; padding: 0.75rem; }
+  .formula-strip { flex-direction: column; gap: 6px; }
+  .f-op { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <a class="back-btn" href="dashboard_masterclass.html">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+    Volver al Dashboard
+  </a>
+  <div class="pill"><span class="pill-dot"></span>Bloque 1 · 10 min</div>
+  <h1>¿Qué es el<br><span>Revenue?</span></h1>
+  <p class="hero-sub">El combustible de tu startup. Sin revenue, solo tienes una idea bonita con fecha de expiración.</p>
+  <div class="hero-stat-row">
+    <div class="hero-stat">
+      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-label">modelos de revenue</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">1</div>
+      <div class="hero-stat-label">regla de oro</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">≠</div>
+      <div class="hero-stat-label">revenue ≠ ganancia</div>
+    </div>
+  </div>
+</div>
+
+<!-- DEFINICIÓN -->
+<section>
+  <p class="section-label">Definición</p>
+  <h2 class="section-title">¿Qué es el revenue, exactamente?</h2>
+
+  <div class="def-card">
+    <p>El <strong>revenue</strong> es el dinero que entra a tu negocio porque alguien le pagó a tu empresa <strong>directamente</strong>, como contraprestación a lo que ofreces. No es cualquier dinero. Es la <strong>señal del mercado</strong> diciéndote: <em>"lo que haces tiene valor."</em></p>
+  </div>
+
+  <div class="versus-grid">
+    <div class="versus-col yes">
+      <span class="versus-tag tag-yes">✓ SÍ es revenue</span>
+      <h3>Dinero del mercado</h3>
+      <ul>
+        <li>Un cliente paga por tu servicio</li>
+        <li>Una suscripción mensual activa</li>
+        <li>Una comisión por transacción</li>
+        <li>Una licencia de software</li>
+        <li>Publicidad en tu plataforma</li>
+      </ul>
+    </div>
+    <div class="versus-divider">VS</div>
+    <div class="versus-col">
+      <span class="versus-tag tag-no">✗ NO es revenue</span>
+      <h3>Dinero externo</h3>
+      <ul>
+        <li>Préstamo de tu mamá o familiar</li>
+        <li>Inversión de un ángel o VC</li>
+        <li>Subsidio de un programa</li>
+        <li>Tu propio capital invertido</li>
+        <li>Donaciones o grants</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MODELOS -->
+<section style="background:#fff; padding-top: 2rem; padding-bottom: 2.5rem;">
+  <p class="section-label">Tipos de modelo</p>
+  <h2 class="section-title">¿Cómo puede entrar el revenue?</h2>
+  <p style="font-size:14px; color: var(--ink3); margin-bottom: 1.5rem;">Toca cada modelo para ver detalles y ejemplos del ecosistema emprendedor.</p>
+
+  <div class="models-grid">
+    <div class="model-card" style="background:var(--blue-bg)" onclick="showModel('transaccional')" id="card-transaccional">
+      <span class="model-icon">🛒</span>
+      <div class="model-name">Transaccional</div>
+      <div class="model-tagline">Vendes algo, cobras. Sencillo y directo.</div>
+      <div class="model-example-tag">Ejemplo</div>
+      <div class="model-example">Marketplace, e-commerce</div>
+    </div>
+    <div class="model-card" style="background:var(--green-bg)" onclick="showModel('suscripcion')" id="card-suscripcion">
+      <span class="model-icon">🔄</span>
+      <div class="model-name">Suscripción</div>
+      <div class="model-tagline">Cobras periódicamente. Revenue predecible.</div>
+      <div class="model-example-tag">Ejemplo</div>
+      <div class="model-example">SaaS, Netflix, Spotify</div>
+    </div>
+    <div class="model-card" style="background:var(--amber-bg)" onclick="showModel('marketplace')" id="card-marketplace">
+      <span class="model-icon">🔀</span>
+      <div class="model-name">Marketplace</div>
+      <div class="model-tagline">Facilitas transacciones y cobras un %.</div>
+      <div class="model-example-tag">Ejemplo</div>
+      <div class="model-example">Airbnb, Uber, MercadoLibre</div>
+    </div>
+    <div class="model-card" style="background:var(--coral-bg)" onclick="showModel('freemium')" id="card-freemium">
+      <span class="model-icon">🎁</span>
+      <div class="model-name">Freemium</div>
+      <div class="model-tagline">Das gratis lo básico, cobras lo premium.</div>
+      <div class="model-example-tag">Ejemplo</div>
+      <div class="model-example">Canva, Notion, Duolingo</div>
+    </div>
+  </div>
+
+  <div class="model-detail" id="model-detail">
+    <p style="color:var(--ink3); font-size:14px; text-align:center; padding: 2rem 0;">👆 Toca un modelo para explorar sus características</p>
+  </div>
+</section>
+
+<!-- REGLA DE ORO -->
+<section>
+  <p class="section-label">La regla de oro</p>
+  <h2 class="section-title">Revenue ≠ Ganancia</h2>
+
+  <div class="formula-strip">
+    <div class="f-block" style="background:var(--blue-bg)">
+      <div class="f-label" style="color:var(--blue)">Revenue</div>
+      <div class="f-value" style="color:var(--blue)">Lo que entra</div>
+    </div>
+    <div class="f-op">−</div>
+    <div class="f-block" style="background:var(--coral-bg)">
+      <div class="f-label" style="color:var(--coral)">Costos y Gastos</div>
+      <div class="f-value" style="color:var(--coral)">Lo que sale</div>
+    </div>
+    <div class="f-op">=</div>
+    <div class="f-block" style="background:var(--green-bg)">
+      <div class="f-label" style="color:var(--green)">Ganancia</div>
+      <div class="f-value" style="color:var(--green)">Lo que queda</div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <div class="rule-num">01</div>
+    <div class="rule-content">
+      <h4>Revenue = señal de que el mercado te quiere</h4>
+      <p>Alguien abrió su billetera porque lo que haces tiene valor. Esa es la validación más honesta que existe.</p>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <div class="rule-num">02</div>
+    <div class="rule-content">
+      <h4>Ganancia = señal de que tu modelo funciona</h4>
+      <p>Que el mercado te quiera no es suficiente. Tu modelo tiene que gastar menos de lo que genera. Ese es el objetivo.</p>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <div class="rule-num">03</div>
+    <div class="rule-content">
+      <h4>Tu tarea de hoy: define tu modelo de revenue</h4>
+      <p>¿Cómo entra el dinero a tu startup? ¿Transaccional? ¿Suscripción? ¿Marketplace? ¿Freemium? Si no lo tienes claro, esa es tu prioridad número uno.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><strong>FC Advisory</strong> · Innova Santa Cruz – Innova Up CAINCO</span>
+  <span>Bloque 1 de 4 · Revenue</span>
+</footer>
+
+<script>
+const models = {
+  transaccional: {
+    icon: '🛒',
+    name: 'Modelo Transaccional',
+    body: 'Es el modelo más antiguo y directo: vendes un producto o servicio, recibes un pago. El revenue depende del volumen de transacciones. Ideal para empezar porque es fácil de entender y medir. El riesgo: si no vendés hoy, no hay revenue hoy.',
+    chips: ['Fácil de entender', 'Revenue variable', 'Bajo CAC inicial', 'Sin ingreso recurrente'],
+    color: '#185FA5',
+    bg: '#E6F1FB'
+  },
+  suscripcion: {
+    icon: '🔄',
+    name: 'Modelo de Suscripción',
+    body: 'El cliente paga periódicamente (mensual, anual) por acceso continuo al producto o servicio. Es el modelo favorito de los inversores porque genera MRR (Monthly Recurring Revenue) predecible. La clave: retener al suscriptor el mayor tiempo posible (LTV alto).',
+    chips: ['Revenue predecible', 'MRR / ARR', 'Churn es el enemigo', 'Inversores lo aman'],
+    color: '#085041',
+    bg: '#E1F5EE'
+  },
+  marketplace: {
+    icon: '🔀',
+    name: 'Modelo Marketplace',
+    body: 'Conectas a dos partes (comprador y vendedor, familia y cuidadora, cliente y proveedor) y cobras una comisión por cada transacción que facilitas. Tu revenue crece con el volumen de la plataforma, no con tu capacidad operativa. El reto inicial: el problema del "huevo y la gallina" — necesitas ambos lados a la vez.',
+    chips: ['Revenue por comisión', 'Escalable', 'Problema del arranque', 'Network effects'],
+    color: '#7A4F00',
+    bg: '#FFF3DC'
+  },
+  freemium: {
+    icon: '🎁',
+    name: 'Modelo Freemium',
+    body: 'Ofreces una versión gratuita para adquirir usuarios masivamente, y una versión premium de pago con funcionalidades avanzadas. La tasa de conversión de free a paid suele ser entre 2% y 5%. Requiere volumen alto de usuarios gratuitos para que el modelo funcione. Canva convirtió este modelo en un arte.',
+    chips: ['Adquisición masiva', 'Conversión 2-5%', 'Alto volumen requerido', 'Viral por naturaleza'],
+    color: '#712B13',
+    bg: '#FAECE7'
+  }
+};
+
+let activeCard = null;
+
+function showModel(key) {
+  const m = models[key];
+  if (!m) return;
+
+  // Reset all cards
+  document.querySelectorAll('.model-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('card-' + key).classList.add('active');
+
+  const detail = document.getElementById('model-detail');
+  detail.style.opacity = '0';
+  detail.style.borderColor = m.bg;
+
+  setTimeout(() => {
+    detail.innerHTML = `
+      <div class="detail-header">
+        <span class="detail-icon">${m.icon}</span>
+        <span class="detail-title" style="color:${m.color}">${m.name}</span>
+      </div>
+      <p class="detail-body">${m.body}</p>
+      <div class="detail-chips">
+        ${m.chips.map(c => `<span class="chip" style="background:${m.bg};color:${m.color};border-color:${m.bg}">${c}</span>`).join('')}
+      </div>
+    `;
+    detail.style.opacity = '1';
+    detail.style.transition = 'opacity 0.2s';
+  }, 100);
+
+  activeCard = key;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glosario Startup Jargon — FC Advisory</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B2A4A;
+    --gold: #C5A55A;
+    --gold-light: #E8D5A3;
+    --bg: #F4F2EE;
+    --bg2: #FFFFFF;
+    --text: #1B2A4A;
+    --text2: #4A5568;
+    --text3: #8A93A6;
+    --border: rgba(27,42,74,0.12);
+    --cat-fin-bg: #E6F1FB; --cat-fin-text: #0C447C;
+    --cat-ops-bg: #E1F5EE; --cat-ops-text: #085041;
+    --cat-fund-bg: #EEEDFE; --cat-fund-text: #3C3489;
+    --cat-growth-bg: #FFF3DC; --cat-growth-text: #7A4F00;
+    --cat-team-bg: #FAECE7; --cat-team-text: #712B13;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--navy);
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .logo {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(197,165,90,0.18);
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  main { padding: 2rem 2.5rem; max-width: 1200px; }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 9px 12px 9px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input[type="text"]:focus { border-color: var(--navy); }
+
+  .cats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .cat-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .cat-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .cat-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .count {
+    font-size: 12px;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 16px rgba(27,42,74,0.08);
+    transform: translateY(-1px);
+  }
+
+  .cat-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .term-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+
+  .term {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .abbr {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .def {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+
+  .example {
+    font-size: 12px;
+    color: var(--text3);
+    font-style: italic;
+    border-left: 2px solid var(--gold-light);
+    padding-left: 8px;
+    line-height: 1.4;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text3);
+    font-size: 14px;
+    grid-column: 1 / -1;
+  }
+
+  /* BACK BUTTON */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    padding: 6px 14px 6px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .back-btn:hover {
+    color: var(--gold);
+    border-color: rgba(197,165,90,0.4);
+    background: rgba(197,165,90,0.08);
+  }
+  .back-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  footer {
+    margin-top: 3rem;
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  @media (max-width: 600px) {
+    header, main, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    h1 { font-size: 20px; }
+    .header-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back-btn" href="dashboard_masterclass.html">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+    Volver al Dashboard
+  </a>
+  <div class="header-top">
+    <span class="logo">FC Advisory</span>
+    <span class="badge">Innova Santa Cruz · Innova Up CAINCO</span>
+  </div>
+  <h1>Startup Jargon — Glosario</h1>
+  <p class="subtitle">Términos en inglés del ecosistema emprendedor · Recurso para instructores</p>
+</header>
+
+<main>
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="gl-input" placeholder="Buscar término, definición..." oninput="filterGl()">
+    </div>
+  </div>
+  <div class="cats" id="gl-cats">
+    <button class="cat-btn active" onclick="setGlCat('Todos')">Todos</button>
+    <button class="cat-btn" onclick="setGlCat('Finanzas')">Finanzas</button>
+    <button class="cat-btn" onclick="setGlCat('Operaciones')">Operaciones</button>
+    <button class="cat-btn" onclick="setGlCat('Fundraising')">Fundraising</button>
+    <button class="cat-btn" onclick="setGlCat('Crecimiento')">Crecimiento</button>
+    <button class="cat-btn" onclick="setGlCat('Equipo')">Equipo / Modelo</button>
+  </div>
+  <p class="count" id="gl-count" style="margin-top:1rem"></p>
+  <div class="grid" id="gl-grid"></div>
+</main>
+
+<footer>
+  <span>FC Advisory · Material de instructor · Innova Santa Cruz – Innova Up CAINCO</span>
+  <span>36 términos</span>
+</footer>
+
+<script>
+const terms = [
+  { term: "Revenue", abbr: "", cat: "Finanzas", def: "Ingresos totales generados por la venta de productos o servicios.", ex: "\"Our monthly revenue grew 20% after the launch.\"" },
+  { term: "COGS", abbr: "Cost of Goods Sold", cat: "Finanzas", def: "Costo directo de producir lo que vendes. Sube y baja con el volumen.", ex: "\"COGS increased as we scaled production.\"" },
+  { term: "Gross Margin", abbr: "", cat: "Finanzas", def: "Porcentaje de revenue que queda después de restar los COGS. Mide eficiencia del modelo de negocio.", ex: "\"We have a 70% gross margin on our SaaS product.\"" },
+  { term: "EBITDA", abbr: "Earnings Before Interest, Taxes, Depreciation & Amortization", cat: "Finanzas", def: "Ganancia operativa antes de intereses, impuestos, depreciación y amortización. Indica la salud operativa pura.", ex: "\"Investors look at EBITDA to assess core profitability.\"" },
+  { term: "Runway", abbr: "", cat: "Finanzas", def: "Tiempo que le queda a la empresa antes de quedarse sin efectivo, al ritmo de gasto actual.", ex: "\"We have 8 months of runway left before needing to raise.\"" },
+  { term: "Burn Rate", abbr: "", cat: "Finanzas", def: "Cuánto dinero gasta la empresa por mes. Gross burn = total gastado. Net burn = déficit mensual real.", ex: "\"Our net burn rate is $15,000 per month.\"" },
+  { term: "Unit Economics", abbr: "", cat: "Finanzas", def: "Rentabilidad o pérdida a nivel de cada unidad vendida o cliente adquirido.", ex: "\"Our unit economics turn positive at 500 monthly users.\"" },
+  { term: "MRR", abbr: "Monthly Recurring Revenue", cat: "Finanzas", def: "Ingresos recurrentes mensuales. Métrica fundamental para modelos de suscripción.", ex: "\"We closed Q1 with $30,000 in MRR.\"" },
+  { term: "ARR", abbr: "Annual Recurring Revenue", cat: "Finanzas", def: "MRR × 12. Ingresos recurrentes anualizados. Usado para valuar startups SaaS.", ex: "\"We're targeting $500K ARR by end of year.\"" },
+  { term: "Breakeven", abbr: "", cat: "Finanzas", def: "Punto en que los ingresos igualan los costos totales. A partir de aquí, cada venta genera ganancia.", ex: "\"We expect to hit breakeven in Q3.\"" },
+  { term: "CAC", abbr: "Customer Acquisition Cost", cat: "Crecimiento", def: "Costo promedio de adquirir un nuevo cliente. Total de marketing y ventas ÷ nuevos clientes.", ex: "\"Our CAC is $12 and we need to bring it under $8.\"" },
+  { term: "LTV", abbr: "Lifetime Value", cat: "Crecimiento", def: "Valor total que genera un cliente durante toda su relación con la empresa.", ex: "\"LTV is $60, giving us a healthy LTV:CAC ratio of 5x.\"" },
+  { term: "Churn", abbr: "", cat: "Crecimiento", def: "Tasa de abandono. Porcentaje de clientes o revenue que se pierde en un período.", ex: "\"Monthly churn went from 8% to 3% after improving onboarding.\"" },
+  { term: "Go-to-Market", abbr: "GTM", cat: "Crecimiento", def: "Estrategia para llevar el producto al mercado: canales, pricing, propuesta de valor y segmento.", ex: "\"What's your GTM strategy for the Colombian market?\"" },
+  { term: "Traction", abbr: "", cat: "Crecimiento", def: "Evidencia cuantificable de que el negocio está creciendo. Usuarios, revenue, retención.", ex: "\"Show me your traction before I invest.\"" },
+  { term: "Growth Hacking", abbr: "", cat: "Crecimiento", def: "Conjunto de tácticas de crecimiento rápido y de bajo costo. Popularizado en Silicon Valley.", ex: "\"Dropbox's referral program was classic growth hacking.\"" },
+  { term: "NPS", abbr: "Net Promoter Score", cat: "Crecimiento", def: "Métrica de lealtad de clientes. ¿Cuánto recomendarías este producto del 0 al 10?", ex: "\"Our NPS hit 72 this quarter — our customers love the product.\"" },
+  { term: "MVP", abbr: "Minimum Viable Product", cat: "Operaciones", def: "Versión mínima del producto con las funcionalidades esenciales para validar el mercado.", ex: "\"Ship the MVP first. Polish later.\"" },
+  { term: "PMF", abbr: "Product-Market Fit", cat: "Operaciones", def: "Momento en que el producto satisface una necesidad real del mercado. El santo grial del early-stage.", ex: "\"We knew we had PMF when customers started coming through word of mouth.\"" },
+  { term: "Pivot", abbr: "", cat: "Operaciones", def: "Cambio estratégico en el modelo de negocio, producto o mercado objetivo basado en aprendizajes.", ex: "\"We pivoted from B2C to B2B after 6 months.\"" },
+  { term: "Cohort Analysis", abbr: "", cat: "Operaciones", def: "Análisis del comportamiento de grupos de usuarios adquiridos en el mismo período.", ex: "\"Cohort analysis shows our March users retain better than January's.\"" },
+  { term: "Bootstrapped", abbr: "", cat: "Fundraising", def: "Empresa financiada solo con ingresos propios y capital del fundador, sin inversión externa.", ex: "\"We've been bootstrapped for two years and just became profitable.\"" },
+  { term: "Pre-seed", abbr: "", cat: "Fundraising", def: "Primera ronda de financiamiento formal. Usualmente de FFF (friends, family, fools) o ángeles.", ex: "\"We raised a $100K pre-seed to build the MVP.\"" },
+  { term: "Seed Round", abbr: "", cat: "Fundraising", def: "Ronda de inversión temprana para validar el modelo y crecer. Antes de la Serie A.", ex: "\"Our seed round of $500K will fund us for 18 months.\"" },
+  { term: "Series A / B / C", abbr: "", cat: "Fundraising", def: "Rondas de inversión sucesivas a medida que la empresa escala. Cada letra indica madurez mayor.", ex: "\"They raised a $5M Series A to expand into Peru.\"" },
+  { term: "Term Sheet", abbr: "", cat: "Fundraising", def: "Documento no vinculante que resume los términos propuestos para una inversión.", ex: "\"The VC sent us a term sheet last week.\"" },
+  { term: "Cap Table", abbr: "Capitalization Table", cat: "Fundraising", def: "Tabla que muestra quién tiene qué porcentaje de la empresa. Incluye fundadores, inversores y opciones.", ex: "\"Before the raise, clean up your cap table.\"" },
+  { term: "Valuation", abbr: "", cat: "Fundraising", def: "Valor estimado de la empresa. Pre-money: antes de recibir inversión. Post-money: después.", ex: "\"The pre-money valuation was set at $2M.\"" },
+  { term: "Equity", abbr: "", cat: "Fundraising", def: "Participación accionaria en la empresa. Lo que cede el fundador a cambio de inversión.", ex: "\"We gave up 15% equity for $300K.\"" },
+  { term: "Dilution", abbr: "", cat: "Fundraising", def: "Reducción del porcentaje de participación de los fundadores al emitir nuevas acciones.", ex: "\"Each round brings more dilution — plan accordingly.\"" },
+  { term: "Pitch Deck", abbr: "", cat: "Fundraising", def: "Presentación de 10-15 slides usada para presentar el startup a inversores.", ex: "\"Send me your pitch deck before the meeting.\"" },
+  { term: "Due Diligence", abbr: "DD", cat: "Fundraising", def: "Proceso de investigación y verificación que hace un inversor antes de invertir.", ex: "\"We're in due diligence with the fund right now.\"" },
+  { term: "FFF", abbr: "Friends, Family & Fools", cat: "Fundraising", def: "Primeros inversores informales en la etapa más temprana. Aportan capital basado en confianza.", ex: "\"We raised our first $30K from FFF before approaching angels.\"" },
+  { term: "Angel Investor", abbr: "", cat: "Fundraising", def: "Inversor individual de alto patrimonio que invierte en etapas tempranas a cambio de equity.", ex: "\"An angel from Santa Cruz wrote our first check.\"" },
+  { term: "VC", abbr: "Venture Capital", cat: "Fundraising", def: "Fondo de inversión que apuesta por startups de alto crecimiento a cambio de participación.", ex: "\"We closed a deal with a VC fund based in Bogotá.\"" },
+  { term: "Vesting", abbr: "", cat: "Equipo", def: "Período durante el cual los fundadores y empleados adquieren gradualmente sus acciones u opciones.", ex: "\"4-year vesting with a 1-year cliff is standard.\"" },
+  { term: "ESOP", abbr: "Employee Stock Option Plan", cat: "Equipo", def: "Plan de opciones sobre acciones para empleados. Herramienta de atracción y retención de talento.", ex: "\"We reserved 10% for our ESOP pool.\"" },
+];
+
+const catClass = {
+  Finanzas: { bg: "#E6F1FB", color: "#0C447C" },
+  Operaciones: { bg: "#E1F5EE", color: "#085041" },
+  Fundraising: { bg: "#EEEDFE", color: "#3C3489" },
+  Crecimiento: { bg: "#FFF3DC", color: "#7A4F00" },
+  Equipo: { bg: "#FAECE7", color: "#712B13" },
+};
+
+let activeCat = "Todos";
+let searchQ = "";
+
+function render() {
+  const q = searchQ.toLowerCase();
+  const filtered = terms.filter(t => {
+    const matchCat = activeCat === "Todos" || t.cat === activeCat || (activeCat === "Equipo / Modelo" && t.cat === "Equipo");
+    const matchQ = !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q) || (t.abbr && t.abbr.toLowerCase().includes(q));
+    return matchCat && matchQ;
+  });
+
+  document.getElementById("gl-count").textContent = filtered.length + " término" + (filtered.length !== 1 ? "s" : "");
+
+  if (filtered.length === 0) {
+    document.getElementById("gl-grid").innerHTML = '<div class="no-results">No se encontraron términos para esa búsqueda.</div>';
+    return;
+  }
+
+  document.getElementById("gl-grid").innerHTML = filtered.map(t => {
+    const cc = catClass[t.cat] || catClass["Finanzas"];
+    return `<div class="card">
+      <span class="cat-badge" style="background:${cc.bg};color:${cc.color}">${t.cat}</span>
+      <div class="term-row">
+        <span class="term">${t.term}</span>
+        ${t.abbr ? `<span class="abbr">${t.abbr}</span>` : ""}
+      </div>
+      <p class="def">${t.def}</p>
+      <p class="example">${t.ex}</p>
+    </div>`;
+  }).join("");
+}
+
+function filterGl() {
+  searchQ = document.getElementById("gl-input").value;
+  render();
+}
+
+function setGlCat(cat) {
+  activeCat = cat;
+  document.querySelectorAll(".cat-btn").forEach(el => {
+    el.classList.toggle("active", el.textContent.trim() === cat);
+  });
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

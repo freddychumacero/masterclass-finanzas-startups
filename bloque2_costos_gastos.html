@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 2 — Costos vs Gastos · FC Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1B2A4A;
+  --gold: #C5A55A;
+  --gold2: #E8D5A3;
+  --cream: #FAF8F3;
+  --ink: #1B2A4A;
+  --ink2: #4A5878;
+  --ink3: #8A95A8;
+  --border: rgba(27,42,74,0.10);
+  --costo-c: #185FA5;
+  --costo-bg: #E6F1FB;
+  --costo-mid: #378ADD;
+  --gasto-c: #7A4F00;
+  --gasto-bg: #FFF3DC;
+  --gasto-mid: #BA7517;
+  --green: #1D9E75;
+  --green-bg: #E1F5EE;
+  --red: #A32D2D;
+  --red-bg: #FCEBEB;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  padding: 3rem 2.5rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  border: 50px solid rgba(197,165,90,0.07);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; left: 10%;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 28px solid rgba(197,165,90,0.04);
+  pointer-events: none;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold);
+  background: rgba(197,165,90,0.12);
+  padding: 4px 12px; border-radius: 99px; margin-bottom: 1.25rem;
+}
+.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 6.5vw, 58px);
+  font-weight: 800; color: #fff; line-height: 1.0; margin-bottom: 0.5rem;
+}
+.hero h1 .c1 { color: #85B7EB; }
+.hero h1 .c2 { color: #FAC775; }
+.hero-sub { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 500px; line-height: 1.6; margin-bottom: 2rem; }
+.hero-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-chip {
+  font-size: 12px; padding: 5px 14px; border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.6);
+}
+
+/* SECTION */
+section { padding: 2.5rem 2.5rem; }
+.section-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3); margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700;
+  color: var(--ink); margin-bottom: 0.5rem;
+}
+.section-sub { font-size: 14px; color: var(--ink3); margin-bottom: 1.75rem; line-height: 1.6; }
+
+/* GRAN COMPARATIVA */
+.compare-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 2rem;
+}
+.compare-card {
+  border-radius: 14px;
+  padding: 1.75rem;
+  border: 1.5px solid transparent;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.compare-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,42,74,0.08); }
+.compare-card.costo { background: var(--costo-bg); border-color: rgba(24,95,165,0.2); }
+.compare-card.gasto { background: var(--gasto-bg); border-color: rgba(186,117,23,0.2); }
+
+.cc-badge {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
+  display: inline-block; margin-bottom: 1rem;
+}
+.badge-costo { background: rgba(24,95,165,0.15); color: var(--costo-c); }
+.badge-gasto { background: rgba(186,117,23,0.15); color: var(--gasto-c); }
+
+.cc-name {
+  font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800;
+  margin-bottom: 4px;
+}
+.cc-name.costo { color: var(--costo-c); }
+.cc-name.gasto { color: var(--gasto-c); }
+
+.cc-aka { font-size: 12px; color: var(--ink3); margin-bottom: 1rem; font-style: italic; }
+
+.cc-def {
+  font-size: 14px; line-height: 1.65; color: var(--ink2); margin-bottom: 1.25rem;
+}
+
+.cc-keyword {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: 8px; margin-bottom: 0.75rem;
+}
+.cc-keyword.costo { background: rgba(24,95,165,0.10); }
+.cc-keyword.gasto { background: rgba(186,117,23,0.10); }
+
+.kw-icon { font-size: 18px; }
+.kw-text { font-size: 13px; line-height: 1.4; }
+.kw-text strong { display: block; font-weight: 500; }
+.kw-text.costo strong { color: var(--costo-c); }
+.kw-text.gasto strong { color: var(--gasto-c); }
+.kw-text span { color: var(--ink3); font-size: 12px; }
+
+/* SIMULADOR */
+.sim-wrap {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.sim-header {
+  background: var(--navy);
+  padding: 1.25rem 1.75rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.sim-header h3 {
+  font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff;
+}
+.sim-header p { font-size: 12px; color: rgba(255,255,255,0.5); }
+.sim-icon { font-size: 24px; }
+
+.sim-items { padding: 1.5rem 1.75rem; }
+.sim-intro { font-size: 13px; color: var(--ink3); margin-bottom: 1.25rem; }
+
+.sim-item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 6px;
+  padding-left: 8px; padding-right: 8px;
+}
+.sim-item:last-child { border-bottom: none; }
+.sim-item:hover { background: var(--cream); }
+
+.sim-item-left { display: flex; align-items: center; gap: 10px; }
+.sim-item-emoji { font-size: 20px; }
+.sim-item-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+.sim-item-desc { font-size: 12px; color: var(--ink3); }
+
+.sim-item-btns { display: flex; gap: 6px; }
+.sim-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 500;
+  padding: 5px 12px; border-radius: 6px; border: 1.5px solid transparent;
+  cursor: pointer; transition: all 0.15s; letter-spacing: 0.02em;
+}
+.sim-btn.costo-btn { background: var(--costo-bg); color: var(--costo-c); border-color: rgba(24,95,165,0.2); }
+.sim-btn.gasto-btn { background: var(--gasto-bg); color: var(--gasto-c); border-color: rgba(186,117,23,0.2); }
+.sim-btn.selected-costo { background: var(--costo-c); color: #fff; border-color: var(--costo-c); }
+.sim-btn.selected-gasto { background: var(--gasto-mid); color: #fff; border-color: var(--gasto-mid); }
+.sim-btn.wrong { animation: shake 0.3s ease; background: var(--red-bg); color: var(--red); border-color: var(--red); }
+
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)}
+}
+
+.sim-result {
+  margin-top: 1rem; padding: 1rem 1.25rem;
+  border-radius: 8px; font-size: 13px; line-height: 1.6;
+  display: none;
+}
+.sim-result.show { display: block; }
+.sim-result.correct { background: var(--green-bg); color: #085041; }
+.sim-result.partial { background: var(--gasto-bg); color: var(--gasto-c); }
+
+.sim-score {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 0.75rem; font-size: 13px; color: var(--ink3);
+}
+.score-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.score-bar { height: 100%; background: var(--green); border-radius: 99px; transition: width 0.4s ease; }
+
+/* MARGEN */
+.margin-demo {
+  background: #fff; border-radius: 14px; border: 1px solid var(--border);
+  padding: 1.75rem; margin-bottom: 2rem;
+}
+.margin-demo h3 {
+  font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700;
+  color: var(--ink); margin-bottom: 0.5rem;
+}
+.margin-demo p { font-size: 13px; color: var(--ink3); margin-bottom: 1.5rem; }
+
+.margin-slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 0.5rem; }
+.slider-label { font-size: 13px; color: var(--ink2); min-width: 100px; }
+.slider-val {
+  font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+  min-width: 70px; text-align: right;
+}
+input[type=range] {
+  flex: 1; accent-color: var(--navy);
+  height: 4px; cursor: pointer;
+}
+
+.margin-result {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px; margin-top: 1.5rem;
+}
+.mres-block { border-radius: 10px; padding: 14px; text-align: center; }
+.mres-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.mres-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
+
+.margin-alert {
+  margin-top: 1rem; padding: 10px 14px; border-radius: 8px;
+  font-size: 13px; line-height: 1.5; font-weight: 500;
+}
+.alert-ok { background: var(--green-bg); color: #085041; }
+.alert-warn { background: var(--gasto-bg); color: var(--gasto-c); }
+.alert-bad { background: var(--red-bg); color: var(--red); }
+
+/* REGLA */
+.rule-row { display: flex; flex-direction: column; gap: 12px; margin-bottom: 2rem; }
+.rule-box {
+  background: var(--navy); border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.rule-num {
+  font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800;
+  color: var(--gold); line-height: 1; flex-shrink: 0; min-width: 36px;
+}
+.rule-content h4 {
+  font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
+  color: #fff; margin-bottom: 3px;
+}
+.rule-content p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* BACK BUTTON */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  padding: 6px 14px 6px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 1.5rem;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.back-btn:hover {
+  color: var(--gold);
+  border-color: rgba(197,165,90,0.4);
+  background: rgba(197,165,90,0.08);
+}
+.back-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* FOOTER */
+footer {
+  background: var(--navy); padding: 1.25rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: rgba(255,255,255,0.4);
+  border-top: 2px solid var(--gold);
+}
+footer strong { color: var(--gold); font-weight: 500; }
+
+/* ANIM */
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.hero { animation: fadeUp 0.35s ease both; }
+section:nth-child(2) { animation: fadeUp 0.35s 0.05s ease both; }
+section:nth-child(3) { animation: fadeUp 0.35s 0.10s ease both; }
+section:nth-child(4) { animation: fadeUp 0.35s 0.15s ease both; }
+section:nth-child(5) { animation: fadeUp 0.35s 0.20s ease both; }
+
+@media (max-width: 580px) {
+  .hero, section, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .compare-wrap { grid-template-columns: 1fr; }
+  .margin-result { grid-template-columns: 1fr; }
+  .sim-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <a class="back-btn" href="dashboard_masterclass.html">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+    Volver al Dashboard
+  </a>
+  <div class="pill"><span class="pill-dot"></span>Bloque 2 · 10 min</div>
+  <h1><span class="c1">Costos</span><br>vs<br><span class="c2">Gastos</span></h1>
+  <p class="hero-sub">Las dos fuerzas que frenan tu bicicleta. No son lo mismo y confundirlas puede costarte el negocio.</p>
+  <div class="hero-chips">
+    <span class="hero-chip">¿Depende del volumen?</span>
+    <span class="hero-chip">¿Existe aunque no vendas?</span>
+    <span class="hero-chip">¿Qué es COGS?</span>
+  </div>
+</div>
+
+<!-- COMPARATIVA -->
+<section>
+  <p class="section-label">Diferencia clave</p>
+  <h2 class="section-title">No son lo mismo</h2>
+  <p class="section-sub">La distinción parece técnica, pero tiene consecuencias reales sobre cómo analizas la viabilidad de tu modelo.</p>
+
+  <div class="compare-wrap">
+    <!-- COSTOS -->
+    <div class="compare-card costo">
+      <span class="cc-badge badge-costo">Costos directos</span>
+      <div class="cc-name costo">Costos</div>
+      <div class="cc-aka">También: COGS · Cost of Goods Sold</div>
+      <p class="cc-def">Dinero que gastas <strong>directamente</strong> para producir o entregar lo que vendes. Si produces más, pagas más. Si no produces nada, no los pagas.</p>
+      <div class="cc-keyword costo">
+        <span class="kw-icon">📦</span>
+        <div class="kw-text costo"><strong>Dependen del volumen</strong><span>Suben y bajan con tus ventas</span></div>
+      </div>
+      <div class="cc-keyword costo">
+        <span class="kw-icon">🔗</span>
+        <div class="kw-text costo"><strong>Ligados al producto</strong><span>Sin venta, sin costo</span></div>
+      </div>
+      <div class="cc-keyword costo">
+        <span class="kw-icon">☕</span>
+        <div class="kw-text costo"><strong>Ejemplo cafetería</strong><span>Café, leche, azúcar, vaso</span></div>
+      </div>
+    </div>
+
+    <!-- GASTOS -->
+    <div class="compare-card gasto">
+      <span class="cc-badge badge-gasto">Gastos operativos</span>
+      <div class="cc-name gasto">Gastos</div>
+      <div class="cc-aka">También: OPEX · Operating Expenses</div>
+      <p class="cc-def">Dinero que pagas para que la empresa <strong>exista y funcione</strong>, vendas o no vendas. En enero vendiste cero y en enero igual llegó la factura.</p>
+      <div class="cc-keyword gasto">
+        <span class="kw-icon">📅</span>
+        <div class="kw-text gasto"><strong>Son fijos en el tiempo</strong><span>No desaparecen si no vendes</span></div>
+      </div>
+      <div class="cc-keyword gasto">
+        <span class="kw-icon">🏢</span>
+        <div class="kw-text gasto"><strong>Ligados a la empresa</strong><span>Existen porque tú existes</span></div>
+      </div>
+      <div class="cc-keyword gasto">
+        <span class="kw-icon">💻</span>
+        <div class="kw-text gasto"><strong>Ejemplo cafetería</strong><span>Arriendo, internet, salarios</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULADOR -->
+<section style="background:#fff; padding-top:2rem; padding-bottom:2.5rem;">
+  <p class="section-label">Práctica</p>
+  <h2 class="section-title">¿Costo o gasto?</h2>
+  <p class="section-sub">Clasifica cada ítem de una startup de delivery saludable en Santa Cruz. Toca la respuesta correcta.</p>
+
+  <div class="sim-wrap">
+    <div class="sim-header">
+      <span class="sim-icon">🛵</span>
+      <div>
+        <h3>GreenBox Delivery · Santa Cruz, Bolivia</h3>
+        <p>Startup que entrega cajas de comida saludable a domicilio</p>
+      </div>
+    </div>
+    <div class="sim-items">
+      <p class="sim-intro">Clasifica cada ítem — ¿es un costo directo (COGS) o un gasto operativo (OPEX)?</p>
+
+      <div class="sim-item" id="item-0">
+        <div class="sim-item-left">
+          <span class="sim-item-emoji">🥦</span>
+          <div><div class="sim-item-name">Ingredientes de cada caja</div><div class="sim-item-desc">Verduras, proteínas, salsas por pedido</div></div>
+        </div>
+        <div class="sim-item-btns">
+          <button class="sim-btn costo-btn" onclick="answer(0,'costo')">Costo</button>
+          <button class="sim-btn gasto-btn" onclick="answer(0,'gasto')">Gasto</button>
+        </div>
+      </div>
+
+      <div class="sim-item" id="item-1">
+        <div class="sim-item-left">
+          <span class="sim-item-emoji">🏠</span>
+          <div><div class="sim-item-name">Arriendo de la cocina</div><div class="sim-item-desc">Alquiler mensual del espacio de producción</div></div>
+        </div>
+        <div class="sim-item-btns">
+          <button class="sim-btn costo-btn" onclick="answer(1,'costo')">Costo</button>
+          <button class="sim-btn gasto-btn" onclick="answer(1,'gasto')">Gasto</button>
+        </div>
+      </div>
+
+      <div class="sim-item" id="item-2">
+        <div class="sim-item-left">
+          <span class="sim-item-emoji">📦</span>
+          <div><div class="sim-item-name">Empaque por pedido</div><div class="sim-item-desc">Caja, bolsa y sticker de cada entrega</div></div>
+        </div>
+        <div class="sim-item-btns">
+          <button class="sim-btn costo-btn" onclick="answer(2,'costo')">Costo</button>
+          <button class="sim-btn gasto-btn" onclick="answer(2,'gasto')">Gasto</button>
+        </div>
+      </div>
+
+      <div class="sim-item" id="item-3">
+        <div class="sim-item-left">
+          <span class="sim-item-emoji">📱</span>
+          <div><div class="sim-item-name">Plan de Instagram Ads</div><div class="sim-item-desc">Presupuesto mensual de marketing digital</div></div>
+        </div>
+        <div class="sim-item-btns">
+          <button class="sim-btn costo-btn" onclick="answer(3,'costo')">Costo</button>
+          <button class="sim-btn gasto-btn" onclick="answer(3,'gasto')">Gasto</button>
+        </div>
+      </div>
+
+      <div class="sim-item" id="item-4">
+        <div class="sim-item-left">
+          <span class="sim-item-emoji">🛵</span>
+          <div><div class="sim-item-name">Comisión al repartidor</div><div class="sim-item-desc">Pago por cada entrega realizada</div></div>
+        </div>
+        <div class="sim-item-btns">
+          <button class="sim-btn costo-btn" onclick="answer(4,'costo')">Costo</button>
+          <button class="sim-btn gasto-btn" onclick="answer(4,'gasto')">Gasto</button>
+        </div>
+      </div>
+
+      <div class="sim-item" id="item-5">
+        <div class="sim-item-left">
+          <span class="sim-item-emoji">👩‍💼</span>
+          <div><div class="sim-item-name">Salario del administrador</div><div class="sim-item-desc">Sueldo fijo mensual del equipo de oficina</div></div>
+        </div>
+        <div class="sim-item-btns">
+          <button class="sim-btn costo-btn" onclick="answer(5,'costo')">Costo</button>
+          <button class="sim-btn gasto-btn" onclick="answer(5,'gasto')">Gasto</button>
+        </div>
+      </div>
+
+      <div class="sim-score">
+        <span id="score-text" style="min-width:80px; font-weight:500; color:var(--ink2)">0 / 6</span>
+        <div class="score-bar-wrap"><div class="score-bar" id="score-bar" style="width:0%"></div></div>
+        <span id="score-pct" style="min-width:36px; text-align:right;">0%</span>
+      </div>
+
+      <div class="sim-result" id="sim-result"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULADOR DE MARGEN -->
+<section>
+  <p class="section-label">¿Por qué importa?</p>
+  <h2 class="section-title">El margen de contribución</h2>
+  <p class="section-sub">Ajusta el precio de venta y el costo directo de una caja GreenBox para ver cómo cambia tu margen. La regla: el precio debe cubrir el costo ANTES de pensar en los gastos.</p>
+
+  <div class="margin-demo">
+    <h3>Calculadora de margen — GreenBox</h3>
+    <p>Mueve los sliders y observa en tiempo real el impacto en tu rentabilidad unitaria.</p>
+
+    <div class="margin-slider-row">
+      <span class="slider-label">💰 Precio de venta</span>
+      <input type="range" id="sl-precio" min="30" max="200" value="90" step="5" oninput="updateMargin()">
+      <span class="slider-val" id="val-precio" style="color:var(--green)">Bs 90</span>
+    </div>
+    <div class="margin-slider-row">
+      <span class="slider-label">📦 Costo directo</span>
+      <input type="range" id="sl-costo" min="10" max="150" value="45" step="5" oninput="updateMargin()">
+      <span class="slider-val" id="val-costo" style="color:var(--costo-c)">Bs 45</span>
+    </div>
+    <div class="margin-slider-row">
+      <span class="slider-label">🏢 Gasto fijo / unidad</span>
+      <input type="range" id="sl-gasto" min="0" max="80" value="20" step="5" oninput="updateMargin()">
+      <span class="slider-val" id="val-gasto" style="color:var(--gasto-c)">Bs 20</span>
+    </div>
+
+    <div class="margin-result">
+      <div class="mres-block" style="background:var(--green-bg)">
+        <div class="mres-label" style="color:var(--green)">Margen bruto</div>
+        <div class="mres-val" id="mres-bruto" style="color:var(--green)">Bs 45</div>
+      </div>
+      <div class="mres-block" style="background:var(--costo-bg)">
+        <div class="mres-label" style="color:var(--costo-c)">Margen bruto %</div>
+        <div class="mres-val" id="mres-pct" style="color:var(--costo-c)">50%</div>
+      </div>
+      <div class="mres-block" style="background:var(--gasto-bg)">
+        <div class="mres-label" style="color:var(--gasto-c)">Contribución neta</div>
+        <div class="mres-val" id="mres-neto" style="color:var(--gasto-c)">Bs 25</div>
+      </div>
+    </div>
+
+    <div class="margin-alert" id="margin-alert"></div>
+  </div>
+</section>
+
+<!-- REGLAS -->
+<section style="background:#fff; padding-top:2rem; padding-bottom:2.5rem;">
+  <p class="section-label">Para no olvidar</p>
+  <h2 class="section-title">Las tres reglas</h2>
+
+  <div class="rule-row">
+    <div class="rule-box">
+      <div class="rule-num">01</div>
+      <div class="rule-content">
+        <h4>Costos = dependen de cuánto produces</h4>
+        <p>Si tu startup no vende nada este mes, los costos directos desaparecen. Si vendes el doble, los costos se duplican. Están atados a tu volumen operativo.</p>
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">02</div>
+      <div class="rule-content">
+        <h4>Gastos = dependen de que existas</h4>
+        <p>El arriendo, el internet, el salario del equipo base. Llegan cada mes aunque tus ventas sean cero. Son el costo de mantener viva la empresa.</p>
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">03</div>
+      <div class="rule-content">
+        <h4>Si tu precio no cubre los costos, ningún volumen te salva</h4>
+        <p>Vender más con margen negativo solo acelera las pérdidas. Primero asegúrate de que el precio cubre el costo. Luego preocúpate por el volumen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><strong>FC Advisory</strong> · Innova Santa Cruz – Innova Up CAINCO</span>
+  <span>Bloque 2 de 4 · Costos vs Gastos</span>
+</footer>
+
+<script>
+// SIMULADOR
+const answers = ['costo','gasto','costo','gasto','costo','gasto'];
+const explanations = [
+  'Correcto. Los ingredientes de cada caja son un costo directo: si no preparas cajas, no compras ingredientes.',
+  'Correcto. El arriendo es un gasto fijo: lo pagas aunque ese mes no entregues ni una caja.',
+  'Correcto. El empaque por pedido es un costo directo: existe solo cuando existe una entrega.',
+  'Correcto. La pauta en Instagram es un gasto operativo: se paga mensualmente independiente de cuántas cajas vendas.',
+  'Correcto. La comisión al repartidor es un costo directo: solo existe cuando hay una entrega realizada.',
+  'Correcto. El salario del administrador es un gasto fijo: se paga todos los meses sin importar el volumen.'
+];
+const wrongMsg = [
+  'Piénsalo otra vez. ¿Comprarías este ingrediente si no preparas ninguna caja este mes?',
+  'Piénsalo otra vez. ¿Dejaría de cobrarte el dueño del local si no vendes este mes?',
+  'Piénsalo otra vez. ¿Usarías este empaque si no hay ningún pedido?',
+  'Piénsalo otra vez. ¿Esta pauta se detiene automáticamente si no vendés?',
+  'Piénsalo otra vez. ¿Le pagarías al repartidor si no hay ninguna entrega?',
+  'Piénsalo otra vez. ¿El administrador deja de cobrar su sueldo si las ventas caen a cero?'
+];
+
+const state = Array(6).fill(null);
+
+function answer(idx, choice) {
+  if (state[idx] !== null) return;
+  const correct = answers[idx] === choice;
+  state[idx] = correct ? 'correct' : 'wrong';
+
+  const item = document.getElementById('item-' + idx);
+  const btns = item.querySelectorAll('.sim-btn');
+
+  btns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
+
+  const chosen = choice === 'costo' ? btns[0] : btns[1];
+  chosen.style.opacity = '1';
+
+  if (correct) {
+    chosen.classList.add(choice === 'costo' ? 'selected-costo' : 'selected-gasto');
+  } else {
+    chosen.classList.add('wrong');
+    setTimeout(() => {
+      chosen.classList.remove('wrong');
+      const correctBtn = answers[idx] === 'costo' ? btns[0] : btns[1];
+      correctBtn.style.opacity = '1';
+      correctBtn.classList.add(answers[idx] === 'costo' ? 'selected-costo' : 'selected-gasto');
+    }, 600);
+  }
+
+  updateScore();
+
+  const allDone = state.every(s => s !== null);
+  if (allDone) showFinalResult();
+  else if (!correct) showTip(idx, false);
+  else if (state.filter(s => s !== null).length <= 3) showTip(idx, true);
+}
+
+function showTip(idx, correct) {
+  const res = document.getElementById('sim-result');
+  res.className = 'sim-result show ' + (correct ? 'correct' : 'partial');
+  res.innerHTML = (correct ? '✓ ' : '✗ ') + (correct ? explanations[idx] : wrongMsg[idx]);
+}
+
+function showFinalResult() {
+  const score = state.filter(s => s === 'correct').length;
+  const res = document.getElementById('sim-result');
+  res.className = 'sim-result show ' + (score >= 5 ? 'correct' : 'partial');
+  res.innerHTML = score === 6
+    ? '🎉 ¡Perfecto! 6/6 — Ya distingues costos de gastos como un CFO.'
+    : score >= 4
+    ? `💪 ${score}/6 — Buen trabajo. Revisa los que fallaste y la diferencia quedará clara.`
+    : `📚 ${score}/6 — Vuelve a leer las definiciones y vuelve a intentarlo. Es la base de todo.`;
+}
+
+function updateScore() {
+  const score = state.filter(s => s === 'correct').length;
+  const done = state.filter(s => s !== null).length;
+  const pct = done > 0 ? Math.round(score / done * 100) : 0;
+  document.getElementById('score-text').textContent = score + ' / ' + done;
+  document.getElementById('score-bar').style.width = pct + '%';
+  document.getElementById('score-pct').textContent = pct + '%';
+}
+
+// MARGEN
+function updateMargin() {
+  const precio = parseInt(document.getElementById('sl-precio').value);
+  const costo = parseInt(document.getElementById('sl-costo').value);
+  const gasto = parseInt(document.getElementById('sl-gasto').value);
+
+  document.getElementById('val-precio').textContent = 'Bs ' + precio;
+  document.getElementById('val-costo').textContent = 'Bs ' + costo;
+  document.getElementById('val-gasto').textContent = 'Bs ' + gasto;
+
+  const bruto = precio - costo;
+  const pct = Math.round(bruto / precio * 100);
+  const neto = bruto - gasto;
+
+  document.getElementById('mres-bruto').textContent = 'Bs ' + bruto;
+  document.getElementById('mres-pct').textContent = pct + '%';
+  document.getElementById('mres-neto').textContent = 'Bs ' + neto;
+
+  const alert = document.getElementById('margin-alert');
+  if (bruto < 0) {
+    alert.className = 'margin-alert alert-bad';
+    alert.innerHTML = '🚨 Tu precio no cubre ni el costo directo. Cada venta genera una pérdida inmediata. Ningún volumen lo soluciona.';
+  } else if (neto < 0) {
+    alert.className = 'margin-alert alert-warn';
+    alert.innerHTML = '⚠️ El margen bruto es positivo, pero después de los gastos fijos sigues en rojo. Necesitas subir el precio o reducir gastos.';
+  } else if (neto < 10) {
+    alert.className = 'margin-alert alert-warn';
+    alert.innerHTML = '⚡ Margen muy ajustado. Cualquier imprevisto (ingrediente más caro, devolución) lo elimina. Busca optimizar.';
+  } else {
+    alert.className = 'margin-alert alert-ok';
+    alert.innerHTML = '✓ Cada unidad contribuye Bs ' + neto + ' para cubrir tus gastos fijos totales y generar ganancia. ¡Modelo viable!';
+  }
+}
+
+updateMargin();
+</script>
+</body>
+</html>

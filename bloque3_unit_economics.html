@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 3 — Unit Economics · FC Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1B2A4A;
+  --gold: #C5A55A;
+  --gold2: #E8D5A3;
+  --cream: #FAF8F3;
+  --ink: #1B2A4A;
+  --ink2: #4A5878;
+  --ink3: #8A95A8;
+  --border: rgba(27,42,74,0.10);
+  --cac-c: #993C1D;
+  --cac-bg: #FAECE7;
+  --cac-mid: #D85A30;
+  --ltv-c: #085041;
+  --ltv-bg: #E1F5EE;
+  --ltv-mid: #1D9E75;
+  --blue: #185FA5;
+  --blue-bg: #E6F1FB;
+  --amber: #7A4F00;
+  --amber-bg: #FFF3DC;
+  --amber-mid: #BA7517;
+  --red: #A32D2D;
+  --red-bg: #FCEBEB;
+  --purple: #3C3489;
+  --purple-bg: #EEEDFE;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  padding: 3rem 2.5rem 2.5rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  border: 45px solid rgba(197,165,90,0.07); pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute;
+  bottom: -40px; left: 5%;
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 22px solid rgba(197,165,90,0.04); pointer-events: none;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold);
+  background: rgba(197,165,90,0.12);
+  padding: 4px 12px; border-radius: 99px; margin-bottom: 1.25rem;
+}
+.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(30px, 6vw, 56px);
+  font-weight: 800; color: #fff; line-height: 1.0; margin-bottom: 0.5rem;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero-sub { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 500px; line-height: 1.6; margin-bottom: 2rem; }
+.hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+.hstat-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--gold); line-height: 1; }
+.hstat-lbl { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+/* SECTIONS */
+section { padding: 2.5rem 2.5rem; }
+.section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.5rem; }
+.section-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.section-sub { font-size: 14px; color: var(--ink3); margin-bottom: 1.75rem; line-height: 1.6; }
+
+/* CONCEPTO CARD */
+.concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 2rem; }
+
+.concept-card {
+  border-radius: 14px; padding: 1.75rem;
+  border: 1.5px solid transparent;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.concept-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,42,74,0.09); }
+.concept-card.cac { background: var(--cac-bg); border-color: rgba(153,60,29,0.18); }
+.concept-card.ltv { background: var(--ltv-bg); border-color: rgba(29,158,117,0.18); }
+
+.cc-tag {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 4px;
+  display: inline-block; margin-bottom: 0.9rem;
+}
+.tag-cac { background: rgba(153,60,29,0.15); color: var(--cac-c); }
+.tag-ltv { background: rgba(29,158,117,0.15); color: var(--ltv-c); }
+
+.cc-abbr { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; line-height: 1; margin-bottom: 2px; }
+.cc-abbr.cac { color: var(--cac-c); }
+.cc-abbr.ltv { color: var(--ltv-c); }
+.cc-full { font-size: 12px; color: var(--ink3); margin-bottom: 0.9rem; font-style: italic; }
+.cc-def { font-size: 13px; line-height: 1.65; color: var(--ink2); margin-bottom: 1rem; }
+
+.cc-formula {
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600;
+  padding: 8px 12px; border-radius: 8px; margin-bottom: 0.75rem;
+}
+.formula-cac { background: rgba(153,60,29,0.12); color: var(--cac-c); }
+.formula-ltv { background: rgba(29,158,117,0.12); color: var(--ltv-c); }
+
+.cc-example { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+.cc-example strong { color: var(--ink2); }
+
+/* CALCULADORA INTERACTIVA */
+.calc-wrap {
+  background: #fff; border-radius: 14px; border: 1px solid var(--border);
+  overflow: hidden; margin-bottom: 2rem;
+}
+.calc-header {
+  background: var(--navy); padding: 1.25rem 1.75rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.calc-header h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff; }
+.calc-header p { font-size: 12px; color: rgba(255,255,255,0.5); }
+.calc-icon { font-size: 26px; }
+
+.calc-body { padding: 1.75rem; }
+.calc-desc { font-size: 13px; color: var(--ink3); margin-bottom: 1.5rem; line-height: 1.6; }
+
+.slider-section { margin-bottom: 1.5rem; }
+.slider-section-title {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.slider-section-title.cac-title { color: var(--cac-c); }
+.slider-section-title.ltv-title { color: var(--ltv-c); }
+
+.sl-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.sl-label { font-size: 13px; color: var(--ink2); min-width: 130px; }
+.sl-val { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; min-width: 56px; text-align: right; }
+input[type=range] { flex: 1; cursor: pointer; }
+
+.calc-result {
+  border-radius: 12px; overflow: hidden;
+  border: 1.5px solid var(--border); margin-top: 0.5rem;
+}
+.calc-result-header {
+  padding: 1rem 1.25rem; font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px;
+}
+.ratio-display {
+  font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800;
+}
+.calc-result-body { padding: 1rem 1.25rem; }
+
+.metric-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px; margin-bottom: 1rem;
+}
+.metric-block { border-radius: 8px; padding: 12px; text-align: center; }
+.metric-lbl { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.metric-val { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; }
+
+.verdict-box {
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; font-weight: 500; line-height: 1.5;
+}
+.verdict-great { background: var(--ltv-bg); color: var(--ltv-c); }
+.verdict-ok { background: var(--amber-bg); color: var(--amber); }
+.verdict-bad { background: var(--red-bg); color: var(--red); }
+.verdict-critical { background: var(--red-bg); color: var(--red); border: 1px solid rgba(163,45,45,0.2); }
+
+/* RATIO EXPLAINER */
+.ratio-explainer {
+  background: #fff; border-radius: 14px; border: 1px solid var(--border);
+  padding: 1.75rem; margin-bottom: 2rem;
+}
+.ratio-explainer h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.ratio-explainer p { font-size: 13px; color: var(--ink3); margin-bottom: 1.5rem; }
+
+.ratio-scale { position: relative; height: 56px; margin-bottom: 2rem; }
+.ratio-track {
+  position: absolute; top: 20px; left: 0; right: 0; height: 16px;
+  border-radius: 99px; overflow: hidden;
+  display: flex;
+}
+.track-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; }
+.track-dead { background: var(--red-bg); flex: 1; color: var(--red); }
+.track-danger { background: var(--amber-bg); flex: 1; color: var(--amber); }
+.track-ok { background: #B5D4F4; flex: 1; color: var(--blue); }
+.track-good { background: #9FE1CB; flex: 1.5; color: var(--ltv-c); }
+.track-great { background: var(--ltv-mid); flex: 1.5; color: #fff; }
+
+.track-labels { display: flex; justify-content: space-between; margin-top: 6px; }
+.track-lbl { font-size: 11px; color: var(--ink3); }
+
+.ratio-pointer {
+  position: absolute; top: 0; width: 2px; height: 36px;
+  background: var(--navy); transition: left 0.4s ease;
+}
+.ratio-pointer::after {
+  content: attr(data-val);
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  color: var(--navy); white-space: nowrap;
+}
+
+.ratio-zones {
+  display: grid; grid-template-columns: repeat(5,1fr); gap: 8px;
+}
+.rz { border-radius: 8px; padding: 10px; text-align: center; }
+.rz-ratio { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.rz-label { font-size: 11px; line-height: 1.4; }
+
+/* RUEDA */
+.rueda-wrap {
+  background: var(--navy); border-radius: 14px;
+  padding: 2rem; margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+}
+.rueda-svg { flex-shrink: 0; }
+.rueda-content h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
+.rueda-content p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 0.75rem; }
+.rueda-content strong { color: var(--gold); font-weight: 500; }
+
+/* REGLAS */
+.rule-row { display: flex; flex-direction: column; gap: 12px; }
+.rule-box {
+  background: var(--navy); border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.rule-num { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--gold); line-height: 1; flex-shrink: 0; min-width: 36px; }
+.rule-content h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.rule-content p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* BACK BUTTON */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  padding: 6px 14px 6px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 1.5rem;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.back-btn:hover {
+  color: var(--gold);
+  border-color: rgba(197,165,90,0.4);
+  background: rgba(197,165,90,0.08);
+}
+.back-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* FOOTER */
+footer {
+  background: var(--navy); padding: 1.25rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: rgba(255,255,255,0.4);
+  border-top: 2px solid var(--gold);
+}
+footer strong { color: var(--gold); font-weight: 500; }
+
+/* ANIM */
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero { animation: fadeUp 0.35s ease both; }
+section:nth-child(2) { animation: fadeUp 0.35s 0.05s ease both; }
+section:nth-child(3) { animation: fadeUp 0.35s 0.10s ease both; }
+section:nth-child(4) { animation: fadeUp 0.35s 0.15s ease both; }
+section:nth-child(5) { animation: fadeUp 0.35s 0.20s ease both; }
+section:nth-child(6) { animation: fadeUp 0.35s 0.25s ease both; }
+
+@media (max-width: 580px) {
+  .hero, section, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .concept-grid { grid-template-columns: 1fr; }
+  .metric-row { grid-template-columns: 1fr 1fr; }
+  .ratio-zones { grid-template-columns: 1fr 1fr; }
+  .rueda-wrap { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <a class="back-btn" href="dashboard_masterclass.html">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>
+    Volver al Dashboard
+  </a>
+  <div class="pill"><span class="pill-dot"></span>Bloque 3 · 15 min</div>
+  <h1>Unit<br><em>Economics</em></h1>
+  <p class="hero-sub">La física de tu negocio. Lo que ganas o pierdes por cada cliente, antes de escalar.</p>
+  <div class="hero-stats">
+    <div><div class="hstat-num">CAC</div><div class="hstat-lbl">Costo de adquirir</div></div>
+    <div><div class="hstat-num">LTV</div><div class="hstat-lbl">Valor de vida</div></div>
+    <div><div class="hstat-num">3–5×</div><div class="hstat-lbl">Ratio saludable</div></div>
+  </div>
+</div>
+
+<!-- CONCEPTOS -->
+<section>
+  <p class="section-label">Las dos métricas que más importan</p>
+  <h2 class="section-title">CAC y LTV</h2>
+  <p class="section-sub">Antes de pensar en crecer, necesitas saber cuánto te cuesta conseguir un cliente y cuánto te deja durante toda su vida en tu startup.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card cac">
+      <span class="cc-tag tag-cac">Lo que sale</span>
+      <div class="cc-abbr cac">CAC</div>
+      <div class="cc-full">Customer Acquisition Cost</div>
+      <p class="cc-def">Todo lo que gastas en marketing y ventas dividido entre la cantidad de clientes nuevos que conseguiste en ese período.</p>
+      <div class="cc-formula formula-cac">CAC = Gasto mkt+ventas ÷ Nuevos clientes</div>
+      <p class="cc-example"><strong>Ejemplo:</strong> Gastaste Bs 1.000 en Instagram Ads este mes y conseguiste 50 clientes nuevos. Tu CAC = Bs 20.</p>
+    </div>
+    <div class="concept-card ltv">
+      <span class="cc-tag tag-ltv">Lo que entra</span>
+      <div class="cc-abbr ltv">LTV</div>
+      <div class="cc-full">Lifetime Value</div>
+      <p class="cc-def">El dinero total que genera un cliente durante todo el tiempo que permanece en tu empresa, descontando lo que cuesta servirlo.</p>
+      <div class="cc-formula formula-ltv">LTV = Margen por compra × Frecuencia × Tiempo</div>
+      <p class="cc-example"><strong>Ejemplo:</strong> Un cliente compra Bs 30 de margen por mes durante 8 meses. Su LTV = Bs 240.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section style="background:#fff; padding-top:2rem; padding-bottom:2.5rem;">
+  <p class="section-label">Calculadora interactiva</p>
+  <h2 class="section-title">Simula tu startup</h2>
+  <p class="section-sub">Ingresa los números de tu modelo y descubre si tu ratio LTV:CAC es sostenible.</p>
+
+  <div class="calc-wrap">
+    <div class="calc-header">
+      <span class="calc-icon">🧮</span>
+      <div>
+        <h3>Calculadora LTV : CAC</h3>
+        <p>Ajusta los valores y ve el diagnóstico en tiempo real</p>
+      </div>
+    </div>
+    <div class="calc-body">
+      <p class="calc-desc">Usa los sliders para configurar los parámetros de tu startup. Los resultados se actualizan automáticamente.</p>
+
+      <div class="slider-section">
+        <div class="slider-section-title cac-title">📣 Costo de Adquisición (CAC)</div>
+        <div class="sl-row">
+          <span class="sl-label">💸 Gasto en mkt/mes</span>
+          <input type="range" id="sl-mkt" min="100" max="5000" value="800" step="50" oninput="calcUE()">
+          <span class="sl-val" id="v-mkt" style="color:var(--cac-c)">Bs 800</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">👤 Clientes nuevos/mes</span>
+          <input type="range" id="sl-cli" min="1" max="200" value="40" step="1" oninput="calcUE()">
+          <span class="sl-val" id="v-cli" style="color:var(--cac-c)">40</span>
+        </div>
+      </div>
+
+      <div class="slider-section">
+        <div class="slider-section-title ltv-title">💰 Valor de Vida del Cliente (LTV)</div>
+        <div class="sl-row">
+          <span class="sl-label">📦 Margen por compra</span>
+          <input type="range" id="sl-margen" min="5" max="500" value="30" step="5" oninput="calcUE()">
+          <span class="sl-val" id="v-margen" style="color:var(--ltv-c)">Bs 30</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">🔁 Compras por mes</span>
+          <input type="range" id="sl-freq" min="1" max="12" value="2" step="1" oninput="calcUE()">
+          <span class="sl-val" id="v-freq" style="color:var(--ltv-c)">2×</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">📅 Meses como cliente</span>
+          <input type="range" id="sl-meses" min="1" max="36" value="6" step="1" oninput="calcUE()">
+          <span class="sl-val" id="v-meses" style="color:var(--ltv-c)">6 m</span>
+        </div>
+      </div>
+
+      <div class="calc-result" id="calc-result">
+        <div class="calc-result-header" id="result-header">
+          <span id="result-title" style="color:var(--ink)">Resultado</span>
+          <span class="ratio-display" id="ratio-display">—</span>
+        </div>
+        <div class="calc-result-body">
+          <div class="metric-row">
+            <div class="metric-block" style="background:var(--cac-bg)">
+              <div class="metric-lbl" style="color:var(--cac-c)">CAC</div>
+              <div class="metric-val" id="m-cac" style="color:var(--cac-c)">—</div>
+            </div>
+            <div class="metric-block" style="background:var(--ltv-bg)">
+              <div class="metric-lbl" style="color:var(--ltv-c)">LTV</div>
+              <div class="metric-val" id="m-ltv" style="color:var(--ltv-c)">—</div>
+            </div>
+            <div class="metric-block" style="background:var(--purple-bg)">
+              <div class="metric-lbl" style="color:var(--purple)">Ganancia/cliente</div>
+              <div class="metric-val" id="m-gain" style="color:var(--purple)">—</div>
+            </div>
+          </div>
+          <div class="verdict-box" id="verdict-box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATIO EXPLAINER -->
+<section>
+  <p class="section-label">La regla de oro</p>
+  <h2 class="section-title">¿Qué ratio LTV:CAC necesito?</h2>
+  <p class="section-sub">No todos los ratios son iguales. Este semáforo te ayuda a ubicar tu startup en el espectro de salud financiera.</p>
+
+  <div class="ratio-explainer">
+    <h3>Escala de salud · LTV : CAC</h3>
+    <p>¿Dónde está tu startup hoy? El puntero se mueve con tu calculadora.</p>
+
+    <div class="ratio-scale" id="ratio-scale">
+      <div class="ratio-track">
+        <div class="track-seg track-dead">&lt;1×</div>
+        <div class="track-seg track-danger">1–2×</div>
+        <div class="track-seg track-ok">2–3×</div>
+        <div class="track-seg track-good">3–5×</div>
+        <div class="track-seg track-great">&gt;5×</div>
+      </div>
+      <div class="ratio-pointer" id="ratio-ptr" data-val="—" style="left:0%"></div>
+    </div>
+    <div class="track-labels">
+      <span class="track-lbl">0×</span>
+      <span class="track-lbl">1×</span>
+      <span class="track-lbl">2×</span>
+      <span class="track-lbl">3×</span>
+      <span class="track-lbl">5×</span>
+      <span class="track-lbl">7×+</span>
+    </div>
+
+    <div class="ratio-zones" style="margin-top:1.5rem">
+      <div class="rz" style="background:var(--red-bg)">
+        <div class="rz-ratio" style="color:var(--red)">&lt; 1×</div>
+        <div class="rz-label" style="color:var(--red)">Cada cliente destruye valor</div>
+      </div>
+      <div class="rz" style="background:var(--amber-bg)">
+        <div class="rz-ratio" style="color:var(--amber)">1–2×</div>
+        <div class="rz-label" style="color:var(--amber)">Apenas cubres el costo de conseguirlo</div>
+      </div>
+      <div class="rz" style="background:var(--blue-bg)">
+        <div class="rz-ratio" style="color:var(--blue)">2–3×</div>
+        <div class="rz-label" style="color:var(--blue)">Viable pero ajustado, optimizar</div>
+      </div>
+      <div class="rz" style="background:var(--ltv-bg)">
+        <div class="rz-ratio" style="color:var(--ltv-c)">3–5×</div>
+        <div class="rz-label" style="color:var(--ltv-c)">La zona ideal. Modelo saludable</div>
+      </div>
+      <div class="rz" style="background:#9FE1CB">
+        <div class="rz-ratio" style="color:#085041">&gt; 5×</div>
+        <div class="rz-label" style="color:#085041">Excelente. ¿Estás subinvirtiendo en mkt?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RUEDA OPERATIVA -->
+<section style="background:var(--cream)">
+  <p class="section-label">Conexión con la bicicleta</p>
+  <h2 class="section-title">Esta es la rueda delantera</h2>
+
+  <div class="rueda-wrap">
+    <svg class="rueda-svg" width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(197,165,90,0.25)" stroke-width="10"/>
+      <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(197,165,90,0.12)" stroke-width="2"/>
+      <circle cx="60" cy="60" r="8" fill="#C5A55A" opacity="0.8"/>
+      <line x1="60" y1="52" x2="60" y2="14" stroke="rgba(197,165,90,0.5)" stroke-width="1.5"/>
+      <line x1="60" y1="68" x2="60" y2="106" stroke="rgba(197,165,90,0.5)" stroke-width="1.5"/>
+      <line x1="52" y1="60" x2="14" y2="60" stroke="rgba(197,165,90,0.5)" stroke-width="1.5"/>
+      <line x1="68" y1="60" x2="106" y2="60" stroke="rgba(197,165,90,0.5)" stroke-width="1.5"/>
+      <line x1="55" y1="53" x2="31" y2="29" stroke="rgba(197,165,90,0.35)" stroke-width="1.5"/>
+      <line x1="65" y1="67" x2="89" y2="91" stroke="rgba(197,165,90,0.35)" stroke-width="1.5"/>
+      <line x1="65" y1="53" x2="89" y2="29" stroke="rgba(197,165,90,0.35)" stroke-width="1.5"/>
+      <line x1="55" y1="67" x2="31" y2="91" stroke="rgba(197,165,90,0.35)" stroke-width="1.5"/>
+      <path d="M 60 8 A 52 52 0 1 0 106 72" fill="none" stroke="#C5A55A" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-gold)"/>
+      <defs>
+        <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#C5A55A" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="rueda-content">
+      <h3>El ciclo operativo con unit economics sanos</h3>
+      <p><strong>Revenue entra</strong> → cubres costos y gastos → queda <strong>margen de contribución</strong> → reinviertes en conseguir más clientes → cada cliente nuevo deja más de lo que costó conseguirlo → la rueda gira y <strong>genera más valor con cada vuelta</strong>.</p>
+      <p>Si tu <strong>LTV &gt; CAC</strong>, cada vuelta de esta rueda acelera tu negocio. Si LTV &lt; CAC, cada vuelta lo destruye — no importa cuán rápido gires.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGLAS -->
+<section style="background:#fff; padding-top:2rem; padding-bottom:2.5rem;">
+  <p class="section-label">Para no olvidar</p>
+  <h2 class="section-title">Las tres reglas</h2>
+  <div class="rule-row">
+    <div class="rule-box">
+      <div class="rule-num">01</div>
+      <div class="rule-content">
+        <h4>LTV debe ser mayor que CAC. Siempre.</h4>
+        <p>Si conseguir un cliente cuesta más de lo que ese cliente te va a dejar, tienes una máquina de destruir dinero. Crecer más rápido con ese modelo solo acelera las pérdidas.</p>
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">02</div>
+      <div class="rule-content">
+        <h4>El ratio ideal es entre 3× y 5×</h4>
+        <p>Por debajo de 3× el modelo es frágil. Por encima de 5× quizás estás subinvirtiendo en crecimiento. La zona 3–5× es donde los inversores quieren ver tu startup.</p>
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-num">03</div>
+      <div class="rule-content">
+        <h4>Para mejorar el ratio, tienes dos palancas</h4>
+        <p>Bajar el CAC (optimizar canales de adquisición, mejorar el word-of-mouth) o subir el LTV (retener más tiempo, aumentar frecuencia de compra, hacer upsell). Las dos palancas funcionan juntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><strong>FC Advisory</strong> · Innova Santa Cruz – Innova Up CAINCO</span>
+  <span>Bloque 3 de 4 · Unit Economics</span>
+</footer>
+
+<script>
+function calcUE() {
+  const mkt    = parseInt(document.getElementById('sl-mkt').value);
+  const cli    = parseInt(document.getElementById('sl-cli').value);
+  const margen = parseInt(document.getElementById('sl-margen').value);
+  const freq   = parseInt(document.getElementById('sl-freq').value);
+  const meses  = parseInt(document.getElementById('sl-meses').value);
+
+  document.getElementById('v-mkt').textContent    = 'Bs ' + mkt.toLocaleString();
+  document.getElementById('v-cli').textContent    = cli;
+  document.getElementById('v-margen').textContent = 'Bs ' + margen;
+  document.getElementById('v-freq').textContent   = freq + '×';
+  document.getElementById('v-meses').textContent  = meses + ' m';
+
+  const cac  = Math.round(mkt / cli);
+  const ltv  = margen * freq * meses;
+  const gain = ltv - cac;
+  const ratio = ltv / cac;
+
+  document.getElementById('m-cac').textContent  = 'Bs ' + cac;
+  document.getElementById('m-ltv').textContent  = 'Bs ' + ltv;
+  document.getElementById('m-gain').textContent = (gain >= 0 ? '+' : '') + 'Bs ' + gain;
+
+  // Ratio display
+  const ratioStr = ratio.toFixed(1) + '×';
+  document.getElementById('ratio-display').textContent = ratioStr;
+
+  // Header color + title
+  const header = document.getElementById('result-header');
+  const title  = document.getElementById('result-title');
+  const verdict = document.getElementById('verdict-box');
+
+  let hColor, hBg, titleText, verdictClass, verdictText;
+
+  if (ratio < 1) {
+    hBg = '#FCEBEB'; hColor = '#A32D2D';
+    titleText = '🚨 Modelo crítico';
+    verdictClass = 'verdict-box verdict-critical';
+    verdictText = `Cada cliente que conseguís destruye Bs ${Math.abs(gain)} de valor. Estás pagando más por adquirirlo de lo que él te da en toda su vida. Ningún volumen de clientes arreglará esto — primero hay que arreglar el modelo.`;
+  } else if (ratio < 2) {
+    hBg = '#FFF3DC'; hColor = '#7A4F00';
+    titleText = '⚠️ Modelo frágil';
+    verdictClass = 'verdict-box verdict-ok';
+    verdictText = `El LTV apenas supera al CAC. La ganancia por cliente es solo Bs ${gain}, muy frágil ante cualquier cambio. Necesitás reducir el CAC o aumentar la retención urgentemente.`;
+  } else if (ratio < 3) {
+    hBg = '#E6F1FB'; hColor = '#185FA5';
+    titleText = '📊 Viable, pero a optimizar';
+    verdictClass = 'verdict-box verdict-ok';
+    verdictText = `Ratio de ${ratioStr}: el modelo funciona pero tiene margen justo. Cada cliente genera Bs ${gain} de ganancia neta. Objetivo: superar 3× mejorando retención o bajando costos de adquisición.`;
+  } else if (ratio <= 5) {
+    hBg = '#E1F5EE'; hColor = '#085041';
+    titleText = '✅ Zona ideal';
+    verdictClass = 'verdict-box verdict-great';
+    verdictText = `¡Excelente! Ratio ${ratioStr}: por cada boliviano que invertís en adquirir un cliente, recuperás ${ratio.toFixed(1)} bolivianos. Cada cliente genera Bs ${gain} de valor neto. Este modelo puede escalar.`;
+  } else {
+    hBg = '#9FE1CB'; hColor = '#04342C';
+    titleText = '🚀 Modelo excepcional';
+    verdictClass = 'verdict-box verdict-great';
+    verdictText = `Ratio de ${ratioStr}: extraordinario. Ganancia de Bs ${gain} por cliente. Pregunta clave: ¿estás invirtiendo suficiente en adquirir clientes? Con este ratio, invertir más en marketing acelera el crecimiento.`;
+  }
+
+  header.style.background = hBg;
+  document.getElementById('ratio-display').style.color = hColor;
+  title.style.color = hColor;
+  title.textContent = titleText;
+  verdict.className = verdictClass;
+  verdict.textContent = verdictText;
+
+  // Update ratio pointer on scale
+  // Scale: 0 to 7+, clamped to 0-100%
+  const maxScale = 7;
+  const pct = Math.min(ratio / maxScale * 100, 97);
+  document.getElementById('ratio-ptr').style.left = pct + '%';
+  document.getElementById('ratio-ptr').setAttribute('data-val', ratioStr);
+}
+
+calcUE();
+</script>
+</body>
+</html>
